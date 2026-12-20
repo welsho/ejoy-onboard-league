@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-JOY onBoard League · Sfida Marco Marzocca su Board Game Arena</title>
+<meta name="description" content="La lega di giochi da tavolo di E-JOY con Asmodee Italia: sfida Marco Marzocca in live su Twitch, su Board Game Arena. Regole, classifica e round.">
+<meta property="og:title" content="E-JOY onBoard League">
+<meta property="og:description" content="Sfida Marco Marzocca in live su Twitch, su Board Game Arena. Con Asmodee Italia.">
+<meta property="og:image" content="assets/ejoy-onboard.png">
+<meta name="theme-color" content="#1d1d1b">
+<link rel="icon" href="assets/ejoy-onboard.png">
+<style>
+@font-face { font-family: 'PS2P'; src: url(assets/PressStart2P.ttf) format('truetype'); font-display: swap; }
+:root {
+  --bg: #1d1d1b; --panel: #262624; --panel2: #2e2e2b; --line: #3a3a37;
+  --ink: #ffffff; --soft: #b1cace; --dim: #8e9a9b;
+  --blue: #0064ff; --red: #ff0011; --coral: #ff535c; --yellow: #ffbb01; --green: #157f40;
+  --pixel: 'PS2P', ui-monospace, monospace;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: var(--yellow); }
+a:hover { color: #fff; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.pixel { font-family: var(--pixel); letter-spacing: 0.5px; line-height: 1.6; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(29,29,27,0.94); backdrop-filter: blur(6px); border-bottom: 2px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.top img { height: 44px; width: auto; display: block; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a { font-family: var(--pixel); font-size: 10px; color: var(--soft); text-decoration: none; padding: 10px 10px; border: 2px solid transparent; }
+.nav a:hover { color: #fff; border-color: var(--line); }
+
+/* hero */
+.hero { padding: 48px 0 24px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; align-items: center; }
+.brand img.logo { width: min(440px, 100%); height: auto; display: block; }
+.brand img.league { width: min(330px, 80%); height: auto; display: block; margin: 14px 0 0 40px; }
+.hero h1 { font-family: var(--pixel); font-size: clamp(18px, 2.6vw, 26px); line-height: 1.6; margin: 32px 0 12px; }
+.hero p.lead { color: var(--soft); font-size: 19px; margin: 0 0 24px; max-width: 560px; }
+.hero .photo { justify-self: center; width: min(420px, 100%); }
+.hero .photo img { width: 100%; height: auto; display: block; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font-family: var(--pixel); font-size: 12px; text-decoration: none; color: #fff; background: var(--blue); padding: 16px 18px; border: 3px solid #010101; box-shadow: 5px 5px 0 #fff; display: inline-block; min-height: 44px; }
+.btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 #fff; color: #fff; }
+.btn.red { background: var(--red); }
+.btn.yellow { background: var(--yellow); color: #1d1d1b; }
+.btn.ghost { background: transparent; box-shadow: 5px 5px 0 var(--blue); border-color: #fff; }
+
+/* sections */
+section { padding: 40px 0; }
+h2 { font-family: var(--pixel); font-size: clamp(16px, 2.2vw, 22px); line-height: 1.5; margin: 0 0 8px; }
+h2 .tag { display: inline-block; background: var(--coral); color: #fff; padding: 6px 10px; border: 3px solid #010101; box-shadow: 4px 4px 0 var(--red); }
+.sub { color: var(--soft); margin: 14px 0 24px; }
+
+/* join */
+.join { border: 4px solid var(--yellow); background: #24231d; padding: 28px; box-shadow: 8px 8px 0 #000; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.steps li { background: var(--panel2); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.steps .n { font-family: var(--pixel); font-size: 22px; color: var(--yellow); }
+.steps h3 { font-family: var(--pixel); font-size: 12px; line-height: 1.7; margin: 0; }
+.steps p { margin: 0; color: var(--soft); font-size: 15px; flex: 1; }
+.steps .btn { font-size: 10px; padding: 12px 12px; text-align: center; }
+.when { margin-top: 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-family: var(--pixel); font-size: 12px; line-height: 1.8; }
+.when .live { background: var(--red); padding: 6px 10px; }
+
+/* rules */
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rule { background: var(--panel); padding: 22px; border-top: 6px solid var(--blue); }
+.rule:nth-child(2) { border-top-color: var(--yellow); }
+.rule:nth-child(3) { border-top-color: var(--coral); }
+.rule:nth-child(4) { border-top-color: var(--soft); }
+.rule:nth-child(5) { border-top-color: var(--green); }
+.rule:nth-child(6) { border-top-color: #fff; }
+.rule h3 { font-family: var(--pixel); font-size: 12px; line-height: 1.7; margin: 0 0 12px; }
+.rule p { margin: 0; color: var(--soft); font-size: 16px; }
+.pts { display: flex; flex-direction: column; gap: 10px; }
+.pt { display: flex; gap: 12px; align-items: center; }
+.chip { font-family: var(--pixel); font-size: 12px; min-width: 52px; height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
+.chip.b { background: var(--blue); }
+.chip.y { background: var(--yellow); color: #1d1d1b; }
+.chip.g { background: var(--green); }
+.chip.r { background: #e0000f; }
+.chip.z { background: transparent; color: var(--dim); border: 2px solid var(--line); }
+.leghe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.leghe div { background: var(--panel2); padding: 8px 10px; font-size: 14px; }
+.leghe b { font-family: var(--pixel); font-size: 10px; display: block; margin-bottom: 4px; color: var(--yellow); font-weight: 400; }
+details { margin-top: 20px; background: var(--panel); padding: 0; }
+summary { cursor: pointer; font-family: var(--pixel); font-size: 12px; padding: 18px 22px; min-height: 44px; }
+details ol { margin: 0; padding: 0 22px 22px 48px; color: var(--soft); }
+details li { margin: 6px 0; }
+
+/* table */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0 5px; }
+.tbl th { font-family: var(--pixel); font-size: 10px; color: var(--soft); font-weight: 400; text-align: right; padding: 6px 14px; }
+.tbl th:nth-child(1), .tbl th:nth-child(2) { text-align: left; }
+.tbl td { background: var(--panel2); padding: 12px 14px; text-align: right; font-family: var(--pixel); font-size: 13px; }
+.tbl td:nth-child(2) { text-align: left; font-size: 13px; }
+.tbl td:first-child { text-align: left; font-size: 16px; width: 74px; }
+.tbl tr.pole td { background: var(--red); }
+.tbl tr.marco td { background: var(--blue); }
+.tbl tr.staff td { color: var(--soft); }
+.tbl tr.staff .nick { text-decoration: line-through; text-decoration-thickness: 2px; }
+.tbl .small { display: block; font-size: 8px; margin-top: 6px; letter-spacing: 1px; }
+.mv { display: inline-block; font-size: 9px; margin-left: 6px; vertical-align: middle; }
+.mv.up { color: #3ee07f; } .mv.down { color: #ff8a8a; } .mv.new { color: var(--yellow); }
+.tbl tr.pole .mv.down { color: #fff; }
+.scroll { overflow-x: auto; }
+
+/* rounds */
+.liveblock { margin-bottom: 28px; }
+.livehead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+.livehead h3 { font-family: var(--pixel); font-size: 13px; margin: 0; line-height: 1.6; }
+.livehead a { font-family: var(--pixel); font-size: 10px; }
+.rounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.round { background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.round .head { display: flex; align-items: center; gap: 12px; }
+.round .cover { width: 56px; height: 56px; background: #f4efe6; display: flex; align-items: center; justify-content: center; flex: none; }
+.round .cover img { max-width: 50px; max-height: 50px; display: block; }
+.round .rt a.rnum { font-family: var(--pixel); font-size: 14px; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.round .rt a.rnum:hover { color: var(--yellow); }
+.round .rt a.rnum::after { content: '▶ VOD'; font-size: 8px; background: #9146ff; color: #fff; padding: 4px 6px; }
+.round .rt a.game { display: inline-block; margin-top: 8px; font-family: var(--pixel); font-size: 9px; }
+.pl { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--panel2); }
+.pl .p { font-family: var(--pixel); font-size: 11px; width: 30px; }
+.pl .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--pixel); font-size: 11px; }
+.pl.marco { background: var(--blue); }
+.pl.behind .n, .pl.behind .p { color: var(--dim); }
+.pl.staff .n s { text-decoration-thickness: 2px; }
+.pl.staff .n { white-space: normal; line-height: 1.6; }
+.pl .chip { min-width: 40px; height: 28px; font-size: 10px; }
+
+/* footer */
+footer { margin-top: 40px; }
+.social { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 36px; }
+.social a { font-family: var(--pixel); font-size: 10px; color: #fff; text-decoration: none; background: var(--panel2); padding: 16px 14px; border-left: 6px solid var(--blue); min-height: 44px; display: flex; flex-direction: column; gap: 8px; }
+.social a span { font-family: var(--body); font-size: 13px; color: var(--soft); letter-spacing: 0; overflow-wrap: anywhere; }
+.social a:hover { background: var(--line); }
+.social a.tw { border-color: #9146ff; } .social a.yt { border-color: #ff0000; } .social a.dc { border-color: #5865f2; }
+.social a.ig { border-color: #e1306c; } .social a.tt { border-color: #25f4ee; } .social a.fb { border-color: #1877f2; } .social a.as { border-color: var(--yellow); }
+.stripes { position: relative; height: 150px; margin-top: 20px; }
+.stripes .s { position: absolute; left: 0; right: 0; top: 50px; display: flex; flex-direction: column; }
+.stripes .s i { display: block; height: 18px; }
+.stripes img { position: absolute; left: 20px; top: 0; height: 140px; width: auto; }
+.stripes .emo { left: auto; right: 20px; top: 6px; height: 120px; }
+.fine { color: var(--dim); font-size: 13px; padding: 18px 0 40px; }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .photo { order: -1; width: min(300px, 80%); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .top img { height: 36px; }
+  .nav a { font-size: 9px; padding: 8px 6px; }
+  .steps, .rules { grid-template-columns: 1fr; }
+  .join { padding: 18px; }
+  .brand img.league { margin-left: 20px; }
+  .tbl td, .tbl td:nth-child(2) { font-size: 11px; padding: 10px 8px; }
+  .tbl th { padding: 6px 8px; font-size: 8px; }
+  .tbl td:first-child { width: 54px; font-size: 13px; }
+  .hide-s { display: none; }
+  .stripes { height: 110px; }
+  .stripes img { height: 96px; top: 6px; }
+  .stripes .emo { height: 86px; }
+  .stripes .s { top: 36px; }
+  .stripes .s i { height: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="E-JOY onBoard League, inizio pagina"><img src="assets/ejoy-onboard.png" alt="E-JOY On Board"></a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#gioca">GIOCA</a>
+      <a href="#regole">REGOLE</a>
+      <a href="#classifica">CLASSIFICA</a>
+      <a href="#round">ROUND</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="brand">
+          <img class="logo" src="assets/ejoy-onboard.png" alt="E-JOY On Board">
+          <img class="league" src="assets/league.png" alt="League">
+        </div>
+        <h1>Sfida Marco Marzocca<br>a Board Game Arena</h1>
+        <p class="lead">Almeno ogni domenica Marco va in live su Twitch, apre i tavoli e si gioca ai giochi da tavolo. Voi contro di lui. Con <b>Asmodee Italia</b>.</p>
+        <div class="btns">
+          <a class="btn red" href="#gioca">COME SI GIOCA</a>
+          <a class="btn ghost" id="cta-twitch" href="#">GUARDA SU TWITCH</a>
+        </div>
+      </div>
+      <div class="photo"><img src="assets/marco.png" alt="Marco Marzocca"></div>
+    </div>
+  </section>
+
+  <section id="gioca">
+    <div class="wrap">
+      <div class="join">
+        <h2><span class="tag">ISCRIVITI E GIOCA</span></h2>
+        <p class="sub">Quattro passi e sei al tavolo. È gratis e non serve comprare niente.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><h3>Crea l'account BGA</h3><p>Registrati gratis su Board Game Arena. Basta un account a persona.</p><a class="btn" data-link="bgaSignup" href="#">ISCRIVITI A BGA</a></li>
+          <li><span class="n">2</span><h3>Entra nel gruppo E-JOY</h3><p>Così trovi subito i tavoli di Marco quando si apre la live.</p><a class="btn" data-link="bgaGroup" href="#">GRUPPO E-JOY</a></li>
+          <li><span class="n">3</span><h3>Presentati su Discord</h3><p>Nel canale <b>#onboardleague</b> scrivi il tuo nome BGA e il tuo nick Twitch.</p><a class="btn" data-link="discord" href="#">ENTRA SU DISCORD</a></li>
+          <li><span class="n">4</span><h3>Vieni in live</h3><p>Il link del tavolo arriva in chat. Si entra dalla coda: passa avanti chi non ha ancora giocato.</p><a class="btn red" data-link="twitch" href="#">TWITCH</a></li>
+        </ol>
+        <div class="when"><span class="live">LIVE</span><span>ALMENO OGNI DOMENICA · ORARIO NEL <a data-link="twitchSchedule" href="#">PROGRAMMA SETTIMANALE</a>, SALVO SORPRESE E IMPREVISTI!</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regole">
+    <div class="wrap">
+      <h2><span class="tag">LE REGOLE</span></h2>
+      <p class="sub">In breve. Il regolamento completo è più sotto.</p>
+      <div class="rules">
+        <div class="rule"><h3>COME SI FANNO PUNTI</h3>
+          <div class="pts">
+            <div class="pt"><span class="chip b">+1</span><p>Chiudi la partita davanti a Marco Marzocca.</p></div>
+            <div class="pt"><span class="chip y">+1</span><p>Bonus se arrivi primo. Un primo posto vale 2.</p></div>
+          </div>
+        </div>
+        <div class="rule"><h3>4 LEGHE</h3><p>Una al mese, da dicembre ad aprile. Ogni lega si riparte da zero.</p><div class="leghe" id="leghe"></div></div>
+        <div class="rule"><h3>A PARI PUNTI</h3><p>Conta chi ha giocato più partite, poi chi ha più primi posti, poi chi ha raggiunto il punteggio per primo.</p></div>
+        <div class="rule"><h3>LA FINALE</h3><p>Il primo di ogni lega si qualifica per la finale di aprile: Marco Marzocca e i 4 qualificati allo stesso tavolo. Chi è già qualificato può continuare a giocare, ma il posto in finale va al primo non ancora qualificato.</p></div>
+        <div class="rule"><h3>AL TAVOLO</h3><p>Si gioca ai tavoli aperti in live da Marco o da Dagnè. Fa fede la classifica finale di BGA. Chi abbandona prende 0.</p></div>
+        <div class="rule"><h3>FAIR PLAY</h3><p>Si gioca per divertirsi: niente account doppi, rispetto al tavolo e in chat. Nei casi dubbi decide lo staff.</p></div>
+      </div>
+      <details>
+        <summary>REGOLAMENTO COMPLETO</summary>
+        <ol>
+          <li>Si gioca ai tavoli aperti in live da Marco Marzocca o da Dagnè su Board Game Arena.</li>
+          <li>Un account BGA a persona. Alla prima partita scrivi su Discord, nel canale #onboardleague, il tuo nome BGA e il tuo nick Twitch.</li>
+          <li>+1 punto per ogni partita chiusa davanti a Marco Marzocca.</li>
+          <li>+1 punto extra se chiudi la partita al primo posto.</li>
+          <li>Lega 1 dal 13/12 al 10/01 · Lega 2 dal 17/01 al 07/02 · Lega 3 dal 14/02 al 07/03 · Lega 4 dal 14/03 al 04/04.</li>
+          <li>La classifica riparte da zero a ogni lega e si aggiorna dopo ogni live.</li>
+          <li>Parità: più partite giocate nella lega, poi più primi posti, poi chi ha raggiunto il punteggio per primo.</li>
+          <li>Il primo di ogni lega si qualifica per la finale di aprile. Chi è già qualificato può continuare a giocare e fare punti nelle leghe successive, ma il posto in finale va al primo tra chi non è ancora qualificato.</li>
+          <li>Se un qualificato non può esserci alla finale, il posto passa al primo non qualificato della sua lega.</li>
+          <li>Ai tavoli si entra dalla coda in chat: passa avanti chi non ha ancora giocato in quella live.</li>
+          <li>Fa fede la classifica finale di BGA. Chi abbandona la partita prende 0 punti.</li>
+          <li>Per la finale in studio serve avere 18 anni, oppure essere accompagnati da un genitore.</li>
+          <li>Giocando, il tuo nick può comparire nelle grafiche della classifica e in live.</li>
+          <li>Partecipare è gratis e non serve comprare nulla.</li>
+          <li>Si gioca per divertirsi: niente account doppi, rispetto al tavolo e in chat. Nei casi dubbi decide lo staff.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="classifica">
+    <div class="wrap">
+      <h2><span class="tag" id="cl-title">CLASSIFICA</span></h2>
+      <p class="sub pixel" style="font-size: 11px" id="cl-info"></p>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>POS</th><th>GIOCATORE</th><th>PUNTI</th><th class="hide-s">1° POSTI</th><th>PARTITE</th></tr></thead>
+          <tbody id="cl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="round">
+    <div class="wrap">
+      <h2><span class="tag">I ROUND</span></h2>
+      <p class="sub">Clicca sul <b>round</b> per rivedere la live su Twitch, sul <b>nome del gioco</b> per aprirlo su Board Game Arena.</p>
+      <div id="rounds"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2><span class="tag">SEGUI E-JOY</span></h2>
+    <div class="social" id="social"></div>
+  </div>
+  <div class="stripes" aria-hidden="true">
+    <div class="s"><i style="background:#ffbb01"></i><i style="background:#fe0000"></i><i style="background:#02afff"></i></div>
+    <img src="assets/asmodee.png" alt="">
+    <img class="emo" src="assets/cassiodoro.png" alt="">
+  </div>
+  <div class="wrap fine">E-JOY onBoard League è un'iniziativa del canale E-JOY di Marco Marzocca in collaborazione con Asmodee Italia. Partecipazione gratuita, nessun acquisto richiesto. Board Game Arena, Twitch e i giochi citati appartengono ai rispettivi proprietari.</div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.LEAGUE, L = D.link;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ext(a) { a.target = '_blank'; a.rel = 'noopener'; }
+
+  document.querySelectorAll('[data-link]').forEach(function (a) { a.href = L[a.getAttribute('data-link')]; ext(a); });
+  var ct = document.getElementById('cta-twitch'); ct.href = L.twitch; ext(ct);
+
+  var lg = document.getElementById('leghe');
+  D.leghe.forEach(function (x) { lg.appendChild(el('div', '', '<b>' + esc(x.nome.toUpperCase()) + '</b>' + esc(x.date))); });
+
+  function calcola(rounds) {
+    var p = {}, k = 0;
+    rounds.forEach(function (r) {
+      var iM = r.ordine.indexOf('MARCO');
+      r.ordine.forEach(function (nick, i) {
+        if (nick === 'MARCO') return;
+        if (!p[nick]) p[nick] = { nick: nick, punti: 0, primi: 0, partite: 0, ord: 0, staff: D.staff[nick] !== undefined };
+        var g = p[nick]; g.partite++;
+        var sopra = iM < 0 || i < iM;
+        if (sopra) { g.punti += i === 0 ? 2 : 1; g.ord = ++k; }
+        if (sopra && i === 0) g.primi++;
+      });
+    });
+    return Object.keys(p).map(function (k) { return p[k]; }).sort(function (a, b) {
+      return (a.staff - b.staff) || (b.punti - a.punti) || (b.partite - a.partite) || (b.primi - a.primi) || ((a.ord || 1e9) - (b.ord || 1e9));
+    });
+  }
+
+  // classifica
+  var ora = calcola(D.round);
+  var ultima = D.live.length - 1;
+  var prima = calcola(D.round.filter(function (r) { return r.live < ultima; })).filter(function (g) { return !g.staff; });
+  var posPrima = {}; prima.forEach(function (g, i) { posPrima[g.nick] = i + 1; });
+  var gioc = ora.filter(function (g) { return !g.staff; });
+  var staff = ora.filter(function (g) { return g.staff; });
+  var battuto = gioc.filter(function (g) { return g.punti > 0; }).length;
+  var marcoPrimi = D.round.filter(function (r) { return r.ordine[0] === 'MARCO'; }).length;
+  document.getElementById('cl-title').textContent = 'CLASSIFICA ' + D.lega.toUpperCase();
+  document.getElementById('cl-info').textContent = 'DOPO LA LIVE ' + D.live.length + ' DEL ' + D.live[ultima].data + ' · ' + D.round.length + ' ROUND · ' + gioc.length + ' SFIDANTI';
+  var tb = document.getElementById('cl-body'), poleDone = false;
+  gioc.forEach(function (g, i) {
+    var pos = i + 1, pp = posPrima[g.nick], mv = '';
+    if (!pp) mv = '<span class="mv new">NEW</span>';
+    else if (pp > pos) mv = '<span class="mv up">▲' + (pp - pos) + '</span>';
+    else if (pp < pos) mv = '<span class="mv down">▼' + (pos - pp) + '</span>';
+    var cls = (!poleDone && g.punti > 0) ? 'pole' : ''; if (cls) poleDone = true;
+    var tr = el('tr', cls, '<td>' + String(pos).padStart(2, '0') + mv + '</td><td><span class="nick">' + esc(g.nick) + '</span></td><td>' + g.punti + '</td><td class="hide-s">' + g.primi + '</td><td>' + g.partite + '</td>');
+    tb.appendChild(tr);
+  });
+  tb.appendChild(el('tr', 'marco', '<td>VS</td><td>MARCO MARZOCCA<span class="small">BATTUTO DA ' + battuto + ' SFIDANTI</span></td><td>-</td><td class="hide-s">' + marcoPrimi + '</td><td>' + D.round.length + '</td>'));
+  staff.forEach(function (g) {
+    tb.appendChild(el('tr', 'staff', '<td>--</td><td><span class="nick">' + esc(g.nick) + '</span> (' + esc(D.staff[g.nick]) + ')<span class="small">STAFF · FUORI GARA</span></td><td>' + g.punti + '</td><td class="hide-s">' + g.primi + '</td><td>' + g.partite + '</td>'));
+  });
+
+  // round, raggruppati per live (dal più recente)
+  var box = document.getElementById('rounds');
+  for (var li = D.live.length - 1; li >= 0; li--) {
+    var lv = D.live[li];
+    var rs = D.round.map(function (r, i) { return { r: r, n: i + 1 }; }).filter(function (x) { return x.r.live === li; });
+    if (!rs.length) continue;
+    var blk = el('div', 'liveblock');
+    var head = el('div', 'livehead', '<h3>LIVE ' + (li + 1) + ' · ' + esc(lv.giorno.toUpperCase()) + ' ' + esc(lv.data) + '</h3>');
+    var va = el('a', '', 'RIVEDI LA LIVE ▶'); va.href = lv.vod; ext(va); head.appendChild(va);
+    blk.appendChild(head);
+    var grid = el('div', 'rounds');
+    rs.forEach(function (x) {
+      var r = x.r, g = D.giochi[r.gioco] || {}, iM = r.ordine.indexOf('MARCO');
+      var card = el('article', 'round');
+      var h = el('div', 'head');
+      h.appendChild(el('div', 'cover', g.cover ? '<img src="' + g.cover + '" alt="">' : ''));
+      var rt = el('div', 'rt');
+      var a1 = el('a', 'rnum', 'ROUND ' + x.n); a1.href = lv.vod; ext(a1); a1.setAttribute('aria-label', 'Round ' + x.n + ', rivedi la live su Twitch');
+      var a2 = el('a', 'game', esc(r.gioco)); a2.href = g.bga || '#'; ext(a2); a2.setAttribute('aria-label', r.gioco + ' su Board Game Arena');
+      rt.appendChild(a1); rt.appendChild(el('br')); rt.appendChild(a2);
+      h.appendChild(rt); card.appendChild(h);
+      r.ordine.forEach(function (nick, i) {
+        var pos = (i + 1) + '°';
+        if (nick === 'MARCO') { card.appendChild(el('div', 'pl marco', '<span class="p">' + pos + '</span><span class="n">MARCO MARZOCCA</span>')); return; }
+        var sopra = i < iM, n = sopra ? (i === 0 ? 2 : 1) : 0, st = D.staff[nick] !== undefined;
+        var chip = n === 2 ? '<span class="chip y">+2</span>' : n === 1 ? (st ? '<span class="chip z">+1</span>' : '<span class="chip b">+1</span>') : '<span class="chip z">0</span>';
+        var name = st ? '<s>' + esc(nick) + '</s> (' + esc(D.staff[nick]) + ')' : esc(nick);
+        card.appendChild(el('div', 'pl' + (sopra ? '' : ' behind') + (st ? ' staff' : ''), '<span class="p">' + pos + '</span><span class="n">' + name + '</span>' + chip));
+      });
+      grid.appendChild(card);
+    });
+    blk.appendChild(grid);
+    box.appendChild(blk);
+  }
+
+  // social
+  var soc = [
+    ['tw', 'TWITCH', 'Le live della lega', L.twitch],
+    ['dc', 'DISCORD', 'Canale #onboardleague', L.discord],
+    ['yt', 'YOUTUBE', 'E-JOY', L.youtube],
+    ['yt', 'YOUTUBE', 'E-JOY Marco Marzocca', L.youtube2],
+    ['ig', 'INSTAGRAM', '@marcomarzocca', L.instagram],
+    ['tt', 'TIKTOK', '@marcomarzoccaofficial', L.tiktok],
+    ['fb', 'FACEBOOK', 'Marco Marzocca', L.facebook],
+    ['as', 'ASMODEE ITALIA', '@asmodee_it', L.asmodee],
+    ['tw', 'BOARD GAME ARENA', 'Gruppo E-JOY', L.bgaGroup]
+  ];
+  var sb = document.getElementById('social');
+  soc.forEach(function (s) { var a = el('a', s[0], esc(s[1]) + '<span>' + esc(s[2]) + '</span>'); a.href = s[3]; ext(a); sb.appendChild(a); });
+})();
+</script>
+</body>
+</html>
