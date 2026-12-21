@@ -180,6 +180,7 @@ footer { margin-top: 40px; }
   <div class="wrap">
     <a href="#top" aria-label="E-JOY onBoard League, inizio pagina"><img src="assets/ejoy-onboard.png" alt="E-JOY On Board"></a>
     <nav class="nav" aria-label="Sezioni">
+      <a href="programma.html">PROGRAMMA</a>
       <a href="#gioca">GIOCA</a>
       <a href="#regole">REGOLE</a>
       <a href="#classifica">CLASSIFICA</a>
@@ -201,6 +202,7 @@ footer { margin-top: 40px; }
         <div class="btns">
           <a class="btn red" href="#gioca">COME SI GIOCA</a>
           <a class="btn ghost" id="cta-twitch" href="#">GUARDA SU TWITCH</a>
+          <a class="btn yellow" href="programma.html">PROGRAMMA DELLA SETTIMANA</a>
         </div>
       </div>
       <div class="photo"><img src="assets/marco.png" alt="Marco Marzocca"></div>
@@ -218,7 +220,7 @@ footer { margin-top: 40px; }
           <li><span class="n">3</span><h3>Presentati su Discord</h3><p>Nel canale <b>#onboardleague</b> scrivi il tuo nome BGA e il tuo nick Twitch.</p><a class="btn" data-link="discord" href="#">ENTRA SU DISCORD</a></li>
           <li><span class="n">4</span><h3>Vieni in live</h3><p>Il link del tavolo arriva in chat. Si entra dalla coda: passa avanti chi non ha ancora giocato.</p><a class="btn red" data-link="twitch" href="#">TWITCH</a></li>
         </ol>
-        <div class="when"><span class="live">LIVE</span><span>ALMENO OGNI DOMENICA · ORARIO NEL <a data-link="twitchSchedule" href="#">PROGRAMMA SETTIMANALE</a>, SALVO SORPRESE E IMPREVISTI!</span></div>
+        <div class="when"><span class="live">LIVE</span><span>ALMENO OGNI DOMENICA · ORARIO NEL <a href="programma.html">PROGRAMMA SETTIMANALE</a>, SALVO SORPRESE E IMPREVISTI!</span></div>
       </div>
     </div>
   </section>
@@ -404,10 +406,11 @@ footer { margin-top: 40px; }
     ['tt', 'TIKTOK', '@marcomarzoccaofficial', L.tiktok],
     ['fb', 'FACEBOOK', 'Marco Marzocca', L.facebook],
     ['as', 'ASMODEE ITALIA', '@asmodee_it', L.asmodee],
-    ['tw', 'BOARD GAME ARENA', 'Gruppo E-JOY', L.bgaGroup]
+    ['tw', 'BOARD GAME ARENA', 'Gruppo E-JOY', L.bgaGroup],
+    ['as', 'PROGRAMMA', 'Le live della settimana', 'programma.html']
   ];
   var sb = document.getElementById('social');
-  soc.forEach(function (s) { var a = el('a', s[0], esc(s[1]) + '<span>' + esc(s[2]) + '</span>'); a.href = s[3]; ext(a); sb.appendChild(a); });
+  soc.forEach(function (s) { var a = el('a', s[0], esc(s[1]) + '<span>' + esc(s[2]) + '</span>'); a.href = s[3]; if (/^https?:/.test(s[3])) ext(a); sb.appendChild(a); });
 })();
 </script>
 </body>
