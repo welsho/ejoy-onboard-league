@@ -1,0 +1,59 @@
+# Il 22 dicembre 2026 alle 9:00 (ora italiana) sostituisce "Ospite ???" nel programma
+# con il nome e il logo dell'ospite di Nerdvana, salvati nei segreti OSPITE_JS e OSPITE_JPG
+# (cosi' il nome non si vede nei file pubblici prima del tempo).
+# Tre orari di partenza: se GitHub ne salta uno, ci prova il successivo.
+# A mano: Actions > "Svela l'ospite" > Run workflow (con "prova" spuntato non pubblica nulla).
+name: Svela l'ospite
+on:
+  schedule:
+    - cron: '45 7 22 12 *'
+    - cron: '15 8 22 12 *'
+    - cron: '45 8 22 12 *'
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Solo prova: controlla tutto ma non pubblica'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+  actions: write
+concurrency: svela-ospite
+jobs:
+  svela:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Solo il 22/12/2026, non prima delle 9 italiane
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(TZ=Europe/Rome date +%F)" != 2026-12-22 ]; then echo "Non e' il giorno giusto"; echo "SALTA=1" >> "$GITHUB_ENV"; exit 0; fi
+          ora=$(date +%s); alle9=$(TZ=Europe/Rome date -d '2026-12-22 09:00' +%s)
+          if [ "$ora" -lt "$alle9" ]; then echo "Aspetto le 9: $((alle9-ora)) secondi"; sleep $((alle9-ora)); fi
+      - name: Gia' svelato?
+        run: grep -q 'Ospite ???' programma.js || { echo "Gia' svelato, niente da fare"; echo "SALTA=1" >> "$GITHUB_ENV"; }
+      - name: Inserisce nome e logo dell'ospite
+        if: env.SALTA != '1'
+        env:
+          OSPITE_JS: ${{ secrets.OSPITE_JS }}
+          OSPITE_JPG: ${{ secrets.OSPITE_JPG }}
+        run: |
+          printf '%s' "$OSPITE_JS" | base64 -d > programma.js
+          printf '%s' "$OSPITE_JPG" | base64 -d > assets/ospite-nerdvana.jpg
+          ! grep -q 'Ospite ???' programma.js
+          node -e "const w={};require('vm').runInNewContext(require('fs').readFileSync('programma.js','utf8'),{window:w});if(w.PROGRAMMA.giorni.length!==7)process.exit(1)"
+          test "$(head -c 3 assets/ospite-nerdvana.jpg | od -An -tx1 | tr -d ' ')" = ffd8ff
+          git status --short
+      - name: Pubblica
+        if: env.SALTA != '1' && !(github.event_name == 'workflow_dispatch' && inputs.prova)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add programma.js assets/ospite-nerdvana.jpg
+          git commit -m "Nerdvana del 23/12: svelato l'ospite"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          gh workflow disable svela-ospite.yml -R "${{ github.repository }}" || true
