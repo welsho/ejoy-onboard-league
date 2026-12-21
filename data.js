@@ -17,7 +17,7 @@ window.LEAGUE = {
   },
 
   live: [
-    { data: '13/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/videos/2957778550', yt: 'https://www.youtube.com/watch?v=GAgxMsjV46U' },
+    { data: '13/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/videos/2957778550', yt: 'https://youtu.be/M0WG2tm3o6w' },
     { data: '19/12/2026', giorno: 'Sabato', vod: 'https://www.twitch.tv/marcomarzoccatwitch/schedule?vodID=2962896206' },
     { data: '20/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/marcomarzoccatwitch/schedule?vodID=2963851600' }
   ],
