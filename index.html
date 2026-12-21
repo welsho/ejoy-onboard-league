@@ -124,6 +124,7 @@ details li { margin: 6px 0; }
 .round .rt a.rnum { font-family: var(--pixel); font-size: 14px; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .round .rt a.rnum:hover { color: var(--yellow); }
 .round .rt a.rnum::after { content: '▶ VOD'; font-size: 8px; background: #9146ff; color: #fff; padding: 4px 6px; }
+.round .rt a.rnum.yt::after { content: '▶ YT'; background: #ff0000; }
 .round .rt a.game { display: inline-block; margin-top: 8px; font-family: var(--pixel); font-size: 9px; }
 .pl { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--panel2); }
 .pl .p { font-family: var(--pixel); font-size: 11px; width: 30px; }
@@ -368,7 +369,7 @@ footer { margin-top: 40px; }
     if (!rs.length) continue;
     var blk = el('div', 'liveblock');
     var head = el('div', 'livehead', '<h3>LIVE ' + (li + 1) + ' · ' + esc(lv.giorno.toUpperCase()) + ' ' + esc(lv.data) + '</h3>');
-    var va = el('a', '', 'RIVEDI LA LIVE ▶'); va.href = lv.vod; ext(va); head.appendChild(va);
+    var va = el('a', lv.yt ? 'yt' : '', lv.yt ? 'EPISODIO COMPLETO SU YT ▶' : 'RIVEDI LA LIVE ▶'); va.href = lv.yt || lv.vod; ext(va); head.appendChild(va);
     blk.appendChild(head);
     var grid = el('div', 'rounds');
     rs.forEach(function (x) {
@@ -377,7 +378,7 @@ footer { margin-top: 40px; }
       var h = el('div', 'head');
       h.appendChild(el('div', 'cover', g.cover ? '<img src="' + g.cover + '" alt="">' : ''));
       var rt = el('div', 'rt');
-      var a1 = el('a', 'rnum', 'ROUND ' + x.n); a1.href = lv.vod; ext(a1); a1.setAttribute('aria-label', 'Round ' + x.n + ', rivedi la live su Twitch');
+      var a1 = el('a', lv.yt ? 'rnum yt' : 'rnum', 'ROUND ' + x.n); a1.href = lv.yt || lv.vod; ext(a1); a1.setAttribute('aria-label', 'Round ' + x.n + (lv.yt ? ', episodio completo su YouTube' : ', rivedi la live su Twitch'));
       var a2 = el('a', 'game', esc(r.gioco)); a2.href = g.bga || '#'; ext(a2); a2.setAttribute('aria-label', r.gioco + ' su Board Game Arena');
       rt.appendChild(a1); rt.appendChild(el('br')); rt.appendChild(a2);
       h.appendChild(rt); card.appendChild(h);
