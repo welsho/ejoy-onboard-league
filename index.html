@@ -235,7 +235,7 @@ footer { margin-top: 40px; }
           </div>
         </div>
         <div class="rule"><h3>4 LEGHE</h3><p>Una al mese, da dicembre ad aprile. Ogni lega si riparte da zero.</p><div class="leghe" id="leghe"></div></div>
-        <div class="rule"><h3>A PARI PUNTI</h3><p>Conta chi ha giocato più partite, poi chi ha più primi posti, poi chi ha raggiunto il punteggio per primo.</p></div>
+        <div class="rule"><h3>A PARI PUNTI</h3><p>Conta chi ha giocato più partite, poi chi ha più primi posti, poi i migliori piazzamenti nelle partite: più secondi posti, poi più terzi e così via.</p></div>
         <div class="rule"><h3>LA FINALE</h3><p>Il primo di ogni lega si qualifica per la finale di aprile: Marco Marzocca e i 4 qualificati allo stesso tavolo. Chi è già qualificato può continuare a giocare, ma il posto in finale va al primo non ancora qualificato.</p></div>
         <div class="rule"><h3>AL TAVOLO</h3><p>Si gioca ai tavoli aperti in live da Marco o da Dagnè. Fa fede la classifica finale di BGA. Chi abbandona prende 0.</p></div>
         <div class="rule"><h3>FAIR PLAY</h3><p>Si gioca per divertirsi: niente account doppi, rispetto al tavolo e in chat. Nei casi dubbi decide lo staff.</p></div>
@@ -249,7 +249,7 @@ footer { margin-top: 40px; }
           <li>+1 punto extra se chiudi la partita al primo posto.</li>
           <li>Lega 1 dal 13/12 al 10/01 · Lega 2 dal 17/01 al 07/02 · Lega 3 dal 14/02 al 07/03 · Lega 4 dal 14/03 al 04/04.</li>
           <li>La classifica riparte da zero a ogni lega e si aggiorna dopo ogni live.</li>
-          <li>Parità: più partite giocate nella lega, poi più primi posti, poi chi ha raggiunto il punteggio per primo.</li>
+          <li>Parità: più partite giocate nella lega, poi più primi posti, poi i migliori piazzamenti nelle partite (più secondi posti, poi più terzi e così via). Se resta la parità, si è pari merito.</li>
           <li>Il primo di ogni lega si qualifica per la finale di aprile. Chi è già qualificato può continuare a giocare e fare punti nelle leghe successive, ma il posto in finale va al primo tra chi non è ancora qualificato.</li>
           <li>Se un qualificato non può esserci alla finale, il posto passa al primo non qualificato della sua lega.</li>
           <li>Ai tavoli si entra dalla coda in chat: passa avanti chi non ha ancora giocato in quella live.</li>
@@ -312,38 +312,42 @@ footer { margin-top: 40px; }
   var lg = document.getElementById('leghe');
   D.leghe.forEach(function (x) { lg.appendChild(el('div', '', '<b>' + esc(x.nome.toUpperCase()) + '</b>' + esc(x.date))); });
 
+  function confronta(a, b) {
+    var d = (a.staff - b.staff) || (b.punti - a.punti) || (b.partite - a.partite) || (b.primi - a.primi);
+    if (d) return d;
+    for (var k = 2; k <= 12; k++) { var x = (b.piazz[k] || 0) - (a.piazz[k] || 0); if (x) return x; }
+    return 0;
+  }
   function calcola(rounds) {
-    var p = {}, k = 0;
+    var p = {};
     rounds.forEach(function (r) {
       var iM = r.ordine.indexOf('MARCO');
       r.ordine.forEach(function (nick, i) {
         if (nick === 'MARCO') return;
-        if (!p[nick]) p[nick] = { nick: nick, punti: 0, primi: 0, partite: 0, ord: 0, staff: D.staff[nick] !== undefined };
-        var g = p[nick]; g.partite++;
+        if (!p[nick]) p[nick] = { nick: nick, punti: 0, primi: 0, partite: 0, piazz: {}, staff: D.staff[nick] !== undefined };
+        var g = p[nick]; g.partite++; g.piazz[i + 1] = (g.piazz[i + 1] || 0) + 1;
         var sopra = iM < 0 || i < iM;
-        if (sopra) { g.punti += i === 0 ? 2 : 1; g.ord = ++k; }
+        if (sopra) g.punti += i === 0 ? 2 : 1;
         if (sopra && i === 0) g.primi++;
       });
     });
-    return Object.keys(p).map(function (k) { return p[k]; }).sort(function (a, b) {
-      return (a.staff - b.staff) || (b.punti - a.punti) || (b.partite - a.partite) || (b.primi - a.primi) || ((a.ord || 1e9) - (b.ord || 1e9));
-    });
+    return Object.keys(p).map(function (k) { return p[k]; }).sort(confronta);
   }
 
   // classifica
   var ora = calcola(D.round);
   var ultima = D.live.length - 1;
   var prima = calcola(D.round.filter(function (r) { return r.live < ultima; })).filter(function (g) { return !g.staff; });
-  var posPrima = {}; prima.forEach(function (g, i) { posPrima[g.nick] = i + 1; });
+  var posPrima = {}, lp = 0; prima.forEach(function (g, i) { lp = (i > 0 && confronta(prima[i - 1], g) === 0) ? lp : i + 1; posPrima[g.nick] = lp; });
   var gioc = ora.filter(function (g) { return !g.staff; });
   var staff = ora.filter(function (g) { return g.staff; });
   var battuto = gioc.filter(function (g) { return g.punti > 0; }).length;
   var marcoPrimi = D.round.filter(function (r) { return r.ordine[0] === 'MARCO'; }).length;
   document.getElementById('cl-title').textContent = 'CLASSIFICA ' + D.lega.toUpperCase();
   document.getElementById('cl-info').textContent = 'DOPO LA LIVE ' + D.live.length + ' DEL ' + D.live[ultima].data + ' · ' + D.round.length + ' ROUND · ' + gioc.length + ' SFIDANTI';
-  var tb = document.getElementById('cl-body'), poleDone = false;
+  var tb = document.getElementById('cl-body'), poleDone = false, lastPos = 0;
   gioc.forEach(function (g, i) {
-    var pos = i + 1, pp = posPrima[g.nick], mv = '';
+    var pos = (i > 0 && confronta(gioc[i - 1], g) === 0) ? lastPos : i + 1, pp = posPrima[g.nick], mv = ''; lastPos = pos;
     if (!pp) mv = '<span class="mv new">NEW</span>';
     else if (pp > pos) mv = '<span class="mv up">▲' + (pp - pos) + '</span>';
     else if (pp < pos) mv = '<span class="mv down">▼' + (pos - pp) + '</span>';
