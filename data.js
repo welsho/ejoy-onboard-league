@@ -12,7 +12,7 @@ window.LEAGUE = {
   staff: { Welshirvine: 'Dagnè' },
 
   giochi: {
-    'FLIP 7': { bga: 'https://boardgamearena.com/gamepanel?game=flipseven', cover: 'assets/flip-7.png' },
+    'FLIP 7: WITH A VENGEANCE': { bga: 'https://boardgamearena.com/gamepanel?game=flipsevenwithavengeance', cover: 'assets/flip-7.png' },
     'FANTASY TILES': { bga: 'https://boardgamearena.com/gamepanel?game=fantasytiles', cover: 'assets/fantasy-tiles.png' }
   },
 
@@ -23,8 +23,8 @@ window.LEAGUE = {
   ],
 
   round: [
-    { live: 0, gioco: 'FLIP 7', ordine: ['vioda93', 'carmencaterina', 'MARCO', 'ZannaBianca900', 'Welshirvine', 'Lu-lucifer'] },
-    { live: 0, gioco: 'FLIP 7', ordine: ['Lu-lucifer', 'ZannaBianca900', 'Welshirvine', 'carmencaterina', 'MARCO', 'vioda93'] },
+    { live: 0, gioco: 'FLIP 7: WITH A VENGEANCE', ordine: ['vioda93', 'carmencaterina', 'MARCO', 'ZannaBianca900', 'Welshirvine', 'Lu-lucifer'] },
+    { live: 0, gioco: 'FLIP 7: WITH A VENGEANCE', ordine: ['Lu-lucifer', 'ZannaBianca900', 'Welshirvine', 'carmencaterina', 'MARCO', 'vioda93'] },
     { live: 1, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'carmencaterina'] },
     { live: 1, gioco: 'FANTASY TILES', ordine: ['MARCO', 'carmencaterina', 'Welshirvine', 'pertino'] },
     { live: 1, gioco: 'FANTASY TILES', ordine: ['Welshirvine', 'carmencaterina', 'MARCO', 'ZannaBianca900'] },
