@@ -22,7 +22,8 @@ window.PROGRAMMA = {
     ] },
     { data: '2026-12-23', eventi: [
       { ora: '19:00', titolo: 'UWUFUFU', con: 'con Lu, Fidech, PowerGirlsSushi e il condominio' },
-      { ora: '20:00', titolo: 'Nerdvana', con: 'con Ospite ???' }
+      { ora: '20:00', titolo: 'Nerdvana', con: 'con Dada Meteo',
+        ospite: { nome: 'Dada Meteo', foto: 'assets/ospite-nerdvana.jpg', link: 'https://www.instagram.com/dadameteo/' } }
     ] },
     { data: '2026-12-24', eventi: [
       { ora: '18:00', titolo: 'I Giochi della Nicchia', con: 'con Fidech' }
