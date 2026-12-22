@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it" data-modo="pubblico" data-torneo="personaggi2026" data-esci="../../giochi.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="E-JoyFuFu, il torneo uno contro uno di E-JOY: miglior personaggio del 2026. Scegli chi passa il turno, sfida dopo sfida, fino al tuo campione.">
+<meta property="og:title" content="E-JoyFuFu · MIGLIOR PERSONAGGIO DEL 2026">
+<meta property="og:description" content="Scegli chi passa il turno, sfida dopo sfida, fino al tuo campione.">
+<meta property="og:image" content="assets/logo-ejoy.png">
+<meta name="theme-color" content="#00093a">
+<title>E-JoyFuFu</title>
+<link rel="icon" href="assets/joystick.png">
+<link rel="stylesheet" href="ejoyfufu.css?v=mxz58650">
+</head>
+<body>
+<div id="stage" data-fase="intro">
+  <div id="sfondo"><div id="griglia"></div><div id="quadri"></div></div>
+
+  <!-- ============ APERTURA ============ -->
+  <div id="intro" class="screen">
+    <div class="marca grande"><img class="logo" src="assets/logo-ejoy.png" alt="E-JOY"><span class="f">FUFU</span></div>
+    <div class="payoff">Marco Marzocca Twitch</div>
+    <div class="etichetta" id="ititolo" data-t="titolo"></div>
+    <div class="tit2" data-t="titolo2"></div>
+    <div class="isub" id="isub"></div>
+    <div id="icopertina"></div>
+    <div class="icome solo-regia">
+      <div class="riga l1"><b>!1</b><span>SINISTRA</span></div>
+      <div class="riga l2"><span>DESTRA</span><b>!2</b></div>
+    </div>
+    <div class="pcome solo-pub">TOCCA LA SCHEDA CHE PREFERISCI: PASSA IL TURNO</div>
+    <div class="inota" id="inota"></div>
+    <div class="iavvio">
+      <div class="n" id="inum"></div>
+      <button class="btn scuro" id="briprendi">RIPRENDI ▶</button>
+      <button class="btn" id="binizia">INIZIA ▶</button>
+    </div>
+    <div class="stato-chat solo-regia" id="statoIntro"></div>
+  </div>
+
+  <!-- ============ CARTELLO DI TURNO ============ -->
+  <div id="cartello" class="screen">
+    <div class="marca"><img class="logo" src="assets/logo-ejoy.png" alt="E-JOY"><span class="f">FUFU</span></div>
+    <div class="ctit" id="ctit"></div>
+    <div class="csub" id="csub"></div>
+    <div class="cvai solo-pub">TOCCA PER CONTINUARE ▶</div>
+    <div class="cfacce" id="cfacce"></div>
+  </div>
+
+  <!-- ============ LA SFIDA ============ -->
+  <div id="sfida" class="screen" data-stato="attesa">
+    <div class="testa">
+      <div class="marca"><img class="logo" src="assets/logo-ejoy.png" alt="E-JOY"><span class="f">FUFU</span></div>
+      <div class="tt"><span class="etichetta" data-t="titolo"></span><span class="t2" data-t="titolo2"></span></div>
+    </div>
+
+    <div class="carta" id="c1" data-l="1"></div>
+    <div class="carta" id="c2" data-l="2"></div>
+
+    <div class="centro">
+      <div class="turno" id="sturno"></div>
+      <div class="quale" id="squale"></div>
+      <div class="tempo solo-regia" id="stempo">
+        <div class="lab" id="sstato"></div>
+        <div class="num" id="ssec"></div>
+        <div class="barra"><i id="sbar"></i></div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="ospiti solo-regia" id="sospiti"></div>
+      <div class="tot solo-regia"><b id="stot">0</b><span id="stotl">VOTI</span><span class="dot" id="sdot"></span></div>
+      <div class="phint solo-pub">TOCCA<br>CHI<br>PREFERISCI</div>
+      <div id="auto"><span></span><u><i></i></u></div>
+      <div class="pfondo solo-pub">
+        <button class="btn piccolo scuro pannulla" title="Toglie l'ultima scelta fatta">◀ ANNULLA</button>
+        <div class="pprog"><span id="pnum"></span><u><i id="pbar"></i></u></div>
+      </div>
+    </div>
+    <div id="annuncio"></div>
+  </div>
+
+  <!-- ============ IL CAMPIONE ============ -->
+  <div id="campione" class="screen">
+    <div id="coriandoli"></div>
+    <div class="testa">
+      <div class="marca"><img class="logo" src="assets/logo-ejoy.png" alt="E-JOY"><span class="f">FUFU</span></div>
+      <div class="tt"><span class="etichetta" data-t="titolo"></span><span class="t2" data-t="titolo2"></span></div>
+    </div>
+    <div id="podio"></div>
+    <div class="pd solo-pub nasc" id="plive"></div>
+    <div class="pfine solo-pub">
+      <button class="btn" id="prigioca">RIGIOCA ▶</button>
+      <button class="btn piccolo scuro pannulla" title="Torna alla finale e toglie la scelta">◀ CAMBIA LA FINALE</button>
+    </div>
+  </div>
+
+  <!-- ============ TABELLONE (tasto B) ============ -->
+  <div id="tabellone">
+    <div class="btesta">
+      <div class="marca"><img class="logo" src="assets/logo-ejoy.png" alt="E-JOY"><span class="f">FUFU</span></div>
+      <span class="bt">TABELLONE</span><span class="t2" id="bsub"></span>
+    </div>
+    <div id="bcampo"></div>
+  </div>
+
+  <!-- ============ COPIA PUBBLICA: i soli pulsanti di chi gioca dal sito (in regia non compaiono) ============ -->
+  <div id="pub" class="solo-pub">
+    <button class="btn piccolo" id="ptab" title="Il tabellone della tua partita (B)">TABELLONE</button>
+    <button class="btn piccolo" id="psuoni" title="Suoni sì / no (S)">SUONI</button>
+    <a class="btn piccolo scuro" id="pesci" href="index.html" title="Torna ai giochi">ESCI</a>
+  </div>
+
+  <div id="avviso"></div>
+  <div id="errore"></div>
+
+  <!-- ============ MENU DELLA REGIA (compare muovendo il mouse; non si vede nella sorgente browser di OBS, né quando è aperta la regia a parte: regia.html) ============ -->
+  <div id="regia" class="solo-regia">
+    <div id="gmaniglia" title="Trascina per spostare il menu (doppio clic: torna al suo posto)">⠿<br>⠿</div>
+    <div class="gcorpo">
+      <div class="gr">
+        <button id="gback" title="Indietro (←)">◀</button>
+        <button id="gnext" class="largo" title="Avanti (→)">AVANTI ▶</button>
+        <button id="gspazio" class="v" title="Apre / mette in pausa il voto (SPAZIO)">APRI IL VOTO</button>
+        <button id="gpiu" class="v" title="15 secondi in più (T)">+15 S</button>
+        <button id="gesito" class="v" title="Chiude il voto e mostra la scelta della chat (E)">CHIUDI VOTO</button>
+        <span class="gh v">PASSA ▶</span>
+        <button id="gv1" class="v passa l1" title="Passa chi è a sinistra (clic sulla scheda, oppure A)">◀ SINISTRA</button>
+        <button id="gv2" class="v passa l2" title="Passa chi è a destra (clic sulla scheda, oppure L)">DESTRA ▶</button>
+      </div>
+      <div class="gr">
+        <div id="gospiti" class="v"></div>
+        <span class="gh v" id="gmagg"></span>
+        <span class="spazio"></span>
+        <button id="gsalva" class="c largo" title="Salva il risultato della live: servirà alla copia pubblica">SALVA RISULTATO</button>
+        <button id="gtab" title="Tabellone (B)">TABELLONE</button>
+        <button id="gdemo" class="v" title="Voti finti di prova (D): mai in onda">DEMO</button>
+        <button id="gsuoni" title="Suoni sì / no (S)">SUONI</button>
+        <button id="ghelp" title="Comandi e collegamento alla chat (H)">COMANDI</button>
+        <button id="gfuori" title="Apre i comandi della regia in una finestra a parte: il palco resta pulito (R)">REGIA A PARTE ⧉</button>
+        <button id="gfs" title="Schermo intero (F)">⛶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMANDI ============ -->
+  <div id="aiuto" class="solo-regia">
+    <div class="box">
+      <h2>COMANDI DELLA REGIA</h2>
+      <table>
+        <tr><td><kbd>→</kbd> <kbd>INVIO</kbd></td><td>Il voto <b>si apre da solo</b> quando compare una sfida nuova. Avanti: chiude il voto (o lo apre, se è fermo) → (scelto chi passa) sfida successiva. Dopo la scelta la sfida successiva parte da sola in pochi secondi: <kbd>ESC</kbd> la ferma</td></tr>
+        <tr><td>Clic sulla scheda</td><td><b>Decide chi passa il turno</b>, in ogni momento (anche <kbd>A</kbd> sinistra · <kbd>L</kbd> destra). Un altro clic sulla stessa scheda annulla</td></tr>
+        <tr><td><kbd>SPAZIO</kbd></td><td>Apre il voto della chat · pausa · riprende · riapre un voto chiuso</td></tr>
+        <tr><td><kbd>E</kbd> · <kbd>T</kbd></td><td>Chiude subito il voto · 15 secondi in più (<kbd>MAIUSC</kbd>+<kbd>T</kbd> in meno)</td></tr>
+        <tr><td><kbd>3</kbd>…<kbd>8</kbd></td><td>Voto in live del 1°…6° ospite a sinistra (<kbd>MAIUSC</kbd> = a destra, lo stesso tasto di nuovo lo toglie)</td></tr>
+        <tr><td>Voti in live</td><td>Dal menu: per ogni ospite <b>◀</b> vota a sinistra e <b>▶</b> a destra (un altro clic toglie il voto). Il menu mostra la maggioranza tra ospiti e condominio</td></tr>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd></td><td>A voto aperto aggiunge un voto a mano (<kbd>MAIUSC</kbd> lo toglie)</td></tr>
+        <tr><td><kbd>←</kbd></td><td>Indietro: annulla chi è passato, poi riapre il voto, poi torna alla sfida precedente</td></tr>
+        <tr><td><kbd>0</kbd> due volte</td><td>Azzera i voti della sfida in corso</td></tr>
+        <tr><td><kbd>B</kbd> · <kbd>S</kbd> · <kbd>F</kbd> · <kbd>H</kbd></td><td>Tabellone · suoni sì / no · schermo intero · questo riquadro</td></tr>
+        <tr><td><kbd>R</kbd></td><td><b>Regia in una finestra a parte</b>: tutti i comandi lì, il palco resta pulito (con il gioco in OBS: aprire «REGIA» dall’elenco dei tornei, sul computer della regia)</td></tr>
+        <tr><td><kbd>D</kbd></td><td>Voti finti di prova: solo per le prove, mai in onda</td></tr>
+      </table>
+      <div class="canale">
+        <label for="canale">CHAT DI TWITCH</label>
+        <input id="canale" placeholder="nome del canale" autocomplete="off" spellcheck="false">
+        <button class="btn piccolo" id="bcollega">COLLEGA</button>
+        <button class="btn piccolo scuro" id="blive">CANALE E-JOY</button>
+      </div>
+      <div class="stato-chat" id="statoAiuto"></div>
+      <div class="azioni">
+        <button class="btn piccolo" id="bchiudi">CHIUDI</button>
+        <button class="btn piccolo scuro" id="bazzera">AZZERA TUTTA LA PARTITA</button>
+        <a class="btn piccolo scuro" href="index.html">ELENCO DEI TORNEI</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="gira" class="solo-pub">GIRA IL TELEFONO:<br>SI GIOCA IN ORIZZONTALE</div>
+
+<script src="ejoyfufu.js?v=mxz58650"></script>
+</body>
+</html>
