@@ -173,7 +173,7 @@ function mostra(fuoco) {
   for (const f of ['intro', 'cat', 'fine']) $('#' + f).hidden = S.fase !== f;
   if (S.fase === 'cat') disegnaCat();
   else if (S.fase === 'fine') { registra(); disegnaFine(); }
-  else $('#inizia').textContent = S.scelte.some(Boolean) ? 'CONTINUA' : 'INIZIA';
+  else $('#inizia').textContent = S.scelte.some(Boolean) ? 'CONTINUA A VOTARE' : 'INIZIA A VOTARE';
   scrollTo(0, 0);
   if (fuoco) { const h = S.fase === 'cat' ? $('#nomecat') : S.fase === 'fine' ? $('#punteggio') : $('#inizia'); h.focus({ preventScroll: true }); }
 }
@@ -243,7 +243,7 @@ function disegnaFine() {
   $('#y').textContent = live.filter(l => l.vince != null).length;
   const miei = ufficiale.map((u, i) => u != null && S.scelte[i] ? (S.scelte[i] === u + 1 ? 1 : 0) : null).filter(v => v != null);
   $('#come-tga').hidden = !TGA;
-  $('#come-tga').textContent = `COME I TGA: ${miei.reduce((a, b) => a + b, 0)} SU ${miei.length}`;
+  $('#come-tga').textContent = `COME I TGA UFFICIALI: ${miei.reduce((a, b) => a + b, 0)} SU ${miei.length}`;
   legenda();
   const nPub = pub.reduce((a, r) => a + r.reduce((b, n) => b + n, 0), 0);
   $('#totali').textContent = `VOTI CONTATI: LIVE ${VOTI_LIVE} + PUBBLICO ${nPub}`;

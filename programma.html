@@ -191,7 +191,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
         <img class="logo" src="assets/ejoy.png" alt="E-JOY · Marco Marzocca">
         <h1><small>IL PROGRAMMA DELLA</small>SETTIMANA</h1>
         <span class="data" id="settimana"></span>
-        <p class="lead">Tutti i giorni live o quasi su Twitch, con Marco Marzocca. Orari in ora italiana.</p>
+        <p class="lead">Marco Marzocca è in live su Twitch quasi tutti i giorni. Orari italiani.</p>
         <div class="btns">
           <a class="btn red" data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">GUARDA SU TWITCH</a>
           <a class="btn ghost" href="index.html">E-JOY ONBOARD LEAGUE</a>
@@ -207,7 +207,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
     <div class="wrap">
       <h2 id="t-giorni" class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Giorni della settimana</h2>
       <ol class="giorni" id="giorni"></ol>
-      <p class="nota">Salvo sorprese e imprevisti! Gli orari possono cambiare: per gli aggiornamenti dell'ultimo minuto segui la chat e i social.</p>
+      <p class="nota">Salvo sorprese e imprevisti! Se cambia un orario, lo trovi in chat e sui social.</p>
     </div>
   </section>
 
@@ -217,9 +217,9 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
         <img src="assets/ejoy-onboard.png" alt="E-JOY On Board">
         <div>
           <h2>E-JOY ONBOARD LEAGUE</h2>
-          <p>In live si gioca a Board Game Arena contro Marco, con <a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>. È gratis: iscriviti e scala la classifica.</p>
+          <p>In live si gioca a Board Game Arena contro Marco, con <a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>. È gratis: iscriviti e finisci davanti a Marco per salire in classifica. Ad aprile i vincitori delle 4 leghe sfidano Marco dal vivo, in studio.</p>
           <div class="btns">
-            <a class="btn red" href="index.html#gioca">COME SI GIOCA</a>
+            <a class="btn red" href="index.html#gioca">ISCRIVITI GRATIS</a>
             <a class="btn ghost" href="index.html#classifica">CLASSIFICA</a>
           </div>
         </div>
@@ -302,11 +302,12 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
     box.innerHTML = '<span class="et">' + (prossima.oggi ? 'OGGI' : 'PROSSIMA LIVE') + '</span><b>' + esc(prossima.g) + ' · ' + esc(prossima.e.ora) + ' · ' + esc(prossima.e.titolo.toUpperCase()) + '</b>';
     box.hidden = false;
   } else if (P.giorni.length && P.giorni[P.giorni.length - 1].data < oggi) {
-    box.innerHTML = '<span class="et">A PRESTO</span><b>IL PROGRAMMA DELLA PROSSIMA SETTIMANA ARRIVA PRESTO</b>';
+    box.innerHTML = '<span class="et">A PRESTO</span><b>STIAMO PREPARANDO IL PROGRAMMA DELLA PROSSIMA SETTIMANA</b>';
     box.hidden = false;
   }
 })();
 </script>
 <script src="natale/natale.js" defer></script>
+<script src="video/video.js" data-video="league" defer></script>
 </body>
 </html>

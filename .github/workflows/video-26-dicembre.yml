@@ -1,0 +1,56 @@
+name: Video del 26 dicembre
+
+# Il 26/12/2026 alle 11:00 esce su YouTube il video del Miglior personaggio del 2026.
+# Questa Action lo cerca nel feed del canale E-JOY, lo mette nel riquadro video del
+# gioco (video/config.js), pubblica e poi si disattiva da sola.
+
+on:
+  schedule:
+    - cron: '5,35 10 26 12 *'   # 11:05 e 11:35 ora italiana
+    - cron: '35 11 26 12 *'
+    - cron: '5 13,16,20 26 12 *'
+    - cron: '5 9 27 12 *'
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Solo prova: cerca il video ma non pubblica'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: video-26-dicembre
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Giorno giusto?
+        if: github.event_name == 'schedule'
+        run: |
+          oggi=$(TZ=Europe/Rome date +%F)
+          case "$oggi" in 2026-12-26|2026-12-27) ;; *) echo "Non e' il giorno giusto ($oggi)"; echo "SALTA=1" >> "$GITHUB_ENV";; esac
+      - name: Cerca il video sul canale
+        if: env.SALTA != '1'
+        run: node .github/video/video-26.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.prova) && '--prova' || '' }}
+      - name: Pubblica
+        if: env.TROVATO != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add video/config.js
+          git commit -m "Miglior personaggio del 2026: video del 26/12 ($TROVATO)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          gh workflow disable video-26-dicembre.yml -R "${{ github.repository }}" || true
