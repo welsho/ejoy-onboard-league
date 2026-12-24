@@ -1,5 +1,8 @@
 /* E-JOY Awards · immagini dei candidati (artwork ufficiali con fonte). Chiave = nome esatto in dati.js. */
 window.EJOY_AWARDS_IMG = {
+  "Manni L. Perez": {"img":"img/lucia.webp","fonte":"© Rockstar Games · via Rockstar","fonteUrl":"https://www.rockstargames.com/VI/media"},
+  "Angela Sant'Albano": {"img":"img/grace.webp","fonte":"© Capcom · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/resident-evil-requiem"},
+  "Liam McIntyre": {"img":"img/logan.webp","fonte":"© Marvel/Sony · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/marvels-wolverine"},
   "007 First Light": {"img":"img/bond.webp","fonte":"© IO Interactive · via Steam","fonteUrl":"https://store.steampowered.com/app/3768760/"},
   "Patrick Gibson": {"img":"img/bond.webp","fonte":"© IO Interactive · via Steam","fonteUrl":"https://store.steampowered.com/app/3768760/"},
   "Control Resonant": {"img":"img/dylan.webp","fonte":"© Remedy · via Xbox","fonteUrl":"https://www.xbox.com/en-US/games/store/x/9P092299FSGW"},

@@ -84,6 +84,35 @@ const live = CAT.map((c, i) => {
 });
 const VOTI_LIVE = live.reduce((a, l) => a + l.tot.reduce((b, n) => b + n, 0), 0);
 
+/* ------------------------------------------------------------------ medaglie: TGA ufficiali, E-JOY (tutti i voti), la scelta di Marco */
+const TGA = window.EJOY_AWARDS_TGA && Array.isArray(window.EJOY_AWARDS_TGA.v) ? window.EJOY_AWARDS_TGA : null;   // il file può mancare
+const ufficiale = CAT.map((c, i) => { const n = TGA && TGA.v[i]; return Number.isInteger(n) && n >= 1 && n <= c.cand.length ? n - 1 : null; });
+const MEDAGLIE = {
+  tga: ['assets/tga.svg', 'Vincitore ufficiale The Game Awards'],
+  ejoy: ['assets/ejoy.png', 'Il più votato contando tutti i voti'],
+  marco: ['assets/marco-felice.png', 'La scelta di Marco']
+};
+function medaglia(tipo, muta) {                       // muta: accanto c'è già il testo che la spiega
+  const m = el('span', 'medaglia m-' + tipo), i = el('img');
+  i.src = MEDAGLIE[tipo][0]; i.alt = muta ? '' : MEDAGLIE[tipo][1]; m.title = MEDAGLIE[tipo][1]; m.appendChild(i);
+  return m;
+}
+function premio(tipo, testo, muta) { const r = el('span', 'premio'); r.append(medaglia(tipo, muta), el('span', '', testo)); return r; }
+function legenda() {
+  const box = $('#legenda'), ul = el('ul'); box.textContent = '';
+  const voci = [['ejoy', 'più votato contando tutti i voti'], ['marco', 'la scelta di Marco']];
+  if (TGA) voci.unshift(['tga', 'vincitore ufficiale The Game Awards']);
+  voci.forEach(([tipo, testo]) => { const li = el('li'); li.append(medaglia(tipo, true), el('span', '', testo)); ul.appendChild(li); });
+  box.appendChild(ul);
+  if (!TGA) return;
+  const d = /^(\d{4})-(\d\d)-(\d\d)/.exec(TGA.verificato || ''), quando = d ? d[3] + '/' + d[2] + '/' + d[1] : typeof TGA.verificato === 'string' ? TGA.verificato : '';
+  const p = el('p', 'fonte', 'Vincitori TGA verificati' + (quando ? ' il ' + quando : ''));
+  const url = (/https?:\/\/[^\s"<>]+/.exec(TGA.fonte || '') || [])[0];
+  if (url) { const a = el('a', '', 'fonte'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(' · ', a); }
+  else if (TGA.fonte) p.append(' · ' + TGA.fonte);
+  box.appendChild(p);
+}
+
 /* ------------------------------------------------------------------ schede dei candidati */
 function sigla(nome) {
   const p = nome.replace(/'[^']*'(?=\s)/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -172,7 +201,6 @@ function voce(i, pub, aperta) {
   if (l.vince != null) cosa.append(el('span', 'live', 'LIVE: ' + c.cand[l.vince][0]), el('span', 'conto', composizione(l, l.vince)));
   else if (l.max) cosa.append(el('span', 'live', 'IN LIVE PAREGGIO'), el('span', 'conto', l.top.map(j => c.cand[j][0]).join(' / ') + ' · ' + quanti(l.max) + ' A TESTA'));
   else cosa.append(el('span', 'live', 'IN LIVE NESSUN VOTO'));
-  if (l.marco) cosa.append(el('span', 'conto', 'MARCO: ' + c.cand[l.marco - 1][0]));
   const lato = el('span', 'lato'), segno = el('span', 'segno', esito === 'si' ? '✓' : esito === 'no' ? '✗' : '–');
   segno.setAttribute('role', 'img'); segno.setAttribute('aria-label', esito === 'si' ? 'come la live' : esito === 'no' ? 'diversa dalla live' : 'nessun confronto');
   const freccia = el('span', 'freccia', '▼'); freccia.setAttribute('aria-hidden', 'true');
@@ -182,6 +210,10 @@ function voce(i, pub, aperta) {
   const righe = c.cand.map((x, j) => ({ j, nome: x[0], l: l.tot[j], p: pub[i][j], t: l.tot[j] + pub[i][j] }))
     .sort((a, b) => b.t - a.t || b.l - a.l || a.j - b.j);
   const tot = righe.reduce((a, r) => a + r.t, 0), max = righe[0].t;
+  const uff = ufficiale[i], primi = righe.filter(r => max && r.t === max).map(r => r.nome);
+  if (uff != null) cosa.append(premio('tga', 'TGA: ' + c.cand[uff][0], true));
+  if (primi.length) cosa.append(premio('ejoy', primi.join(' / ')));
+  if (l.marco) cosa.append(premio('marco', 'MARCO: ' + c.cand[l.marco - 1][0], true));
   const ol = el('ol', 'classifica'); ol.setAttribute('aria-label', 'Classifica ' + c.nome);
   righe.forEach((r, pos) => {
     const pc = tot ? Math.round(r.t * 100 / tot) : 0;
@@ -190,10 +222,15 @@ function voce(i, pub, aperta) {
     const barra = el('div', 'barra'), f = el('i'); f.style.width = pc + '%'; barra.appendChild(f);
     const r2 = el('div', 'riga2'); r2.appendChild(el('span', '', `${quanti(r.t)} (LIVE ${r.l} + PUBBLICO ${r.p})`));
     if (mio === r.j) r2.appendChild(el('span', 'tag', 'TU'));
-    if (l.marco === r.j + 1) r2.appendChild(el('span', 'tag marco', 'MARCO'));
-    li.append(r1, barra, r2); ol.appendChild(li);
+    const med = el('div', 'medaglie');
+    if (uff === r.j) med.appendChild(medaglia('tga'));
+    if (max && r.t === max) med.appendChild(medaglia('ejoy'));
+    if (l.marco === r.j + 1) med.appendChild(medaglia('marco'));
+    li.append(r1, ...(med.childElementCount ? [med] : []), barra, r2); ol.appendChild(li);
   });
   d.append(s, ol);
+  const nota = TGA && TGA.note && TGA.note[i + 1];
+  if (nota) d.appendChild(el('p', 'nota-tga', 'TGA: ' + nota));
   return d;
 }
 function disegnaFine() {
@@ -204,6 +241,10 @@ function disegnaFine() {
   CAT.forEach((c, i) => box.appendChild(voce(i, pub, primaVolta ? i === 0 : aperte.has(i))));
   $('#x').textContent = live.filter((l, i) => l.vince != null && S.scelte[i] === l.vince + 1).length;
   $('#y').textContent = live.filter(l => l.vince != null).length;
+  const miei = ufficiale.map((u, i) => u != null && S.scelte[i] ? (S.scelte[i] === u + 1 ? 1 : 0) : null).filter(v => v != null);
+  $('#come-tga').hidden = !TGA;
+  $('#come-tga').textContent = `COME I TGA: ${miei.reduce((a, b) => a + b, 0)} SU ${miei.length}`;
+  legenda();
   const nPub = pub.reduce((a, r) => a + r.reduce((b, n) => b + n, 0), 0);
   $('#totali').textContent = `VOTI CONTATI: LIVE ${VOTI_LIVE} + PUBBLICO ${nPub}`;
 }

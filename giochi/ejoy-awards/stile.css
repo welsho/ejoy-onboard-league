@@ -106,7 +106,28 @@ footer{font-size:8px;line-height:1.8;text-align:center;color:var(--ghiaccio);pad
 .classifica li.primo .barra i{background:var(--corallo)}
 .riga2{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:7px;line-height:1.7;color:var(--ghiaccio);margin-top:5px}
 .tag{font-size:7px;line-height:1;padding:4px 5px 3px;background:#fff;color:var(--nero)}
-.tag.marco{background:#d60f1c;color:#fff}
+
+/* medaglie */
+.medaglia{flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px}
+.medaglia img{display:block}
+.m-tga,.m-ejoy{padding:0 6px;border:2px solid;background:#000}
+.m-tga{border-color:#fff;height:28px;padding:0 4px}
+.m-tga img{height:20px;width:auto;aspect-ratio:1780/606}
+.m-ejoy{border-color:var(--ciano);background:#00093a}
+.m-ejoy img{height:11px;width:auto;aspect-ratio:800/203}
+.m-marco{width:30px;height:30px}
+.m-marco img{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--blu2);object-fit:cover}
+.voce .cosa>.premio{display:flex;align-items:center;gap:8px;font-size:8px;line-height:1.7;margin-top:6px}
+.premio .medaglia{min-width:64px}
+.premio>span:last-child{min-width:0}
+.medaglie{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
+.nota-tga{padding:0 10px 12px;font-size:7px;line-height:1.9;color:var(--ghiaccio)}
+#legenda{margin-top:24px;font-size:8px;line-height:1.8}
+#legenda ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:fit-content;max-width:100%;margin:0 auto;text-align:left}
+#legenda li{display:flex;align-items:center;gap:10px}
+#legenda li .medaglia{min-width:64px}
+#legenda .fonte{font-size:7px;color:var(--ghiaccio);margin-top:10px}
+#come-tga{color:#ffd84a}
 
 /* Natale: la neve posata sui tasti non deve coprire la scritta */
 .natale .btn{padding-top:18px}
@@ -124,6 +145,7 @@ footer{font-size:8px;line-height:1.8;text-align:center;color:var(--ghiaccio);pad
   .nome{font-size:12px}
   .credito{left:8px;text-align:center}
   #cat .comandi{margin:20px 0 0;background:transparent;padding:8px 4px}
+  #legenda ul{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:24px}
   #voci{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
