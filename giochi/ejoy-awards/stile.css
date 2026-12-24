@@ -52,20 +52,26 @@ footer{font-size:8px;line-height:1.8;text-align:center;color:var(--ghiaccio);pad
 .avanzamento i{display:block;height:100%;width:0;background:var(--corallo);transition:width .3s steps(8)}
 #nomecat{font-family:"Daydream","PressStart",monospace;font-weight:400;font-size:clamp(22px,4.2vw,40px);line-height:1.25;text-shadow:4px 4px 0 var(--blu);overflow-wrap:break-word}
 #schede{list-style:none;display:flex;flex-direction:column;gap:12px;padding:0 4px}
-.scheda{position:relative;display:flex;background:var(--carta);--c:var(--bordo);box-shadow:0 -4px 0 0 var(--c),0 4px 0 0 var(--c),-4px 0 0 0 var(--c),4px 0 0 0 var(--c)}
-.scelta{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:8px}
-.foto{flex:none;width:104px;height:68px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000a3c}
+.scheda{--fw:120px;--fh:80px;position:relative;display:flex;background:var(--carta);--c:var(--bordo);box-shadow:0 -4px 0 0 var(--c),0 4px 0 0 var(--c),-4px 0 0 0 var(--c),4px 0 0 0 var(--c)}
+.scelta{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;background:none;border:0;text-align:left;padding:8px}
+.foto{flex:none;width:var(--fw);height:var(--fh);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000a3c}
 .foto img{width:100%;height:100%;object-fit:cover}
 .foto.sigla{font-family:"Daydream","PressStart",monospace;font-size:24px;text-shadow:3px 3px 0 var(--nero);background:
   repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 2px,transparent 2px 12px),var(--blu2)}
-.testi{flex:1;min-width:0;display:block;padding-bottom:14px}
+.testi{flex:1;min-width:0;display:block;align-self:center}
 .nome{display:block;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
 .sub{display:block;font-size:8px;line-height:1.5;color:var(--ghiaccio);margin-top:4px}
-.credito{position:absolute;left:124px;right:8px;bottom:2px;font-family:system-ui,sans-serif;font-size:10px;line-height:18px;color:var(--ghiaccio);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* fonte in calce alla foto: fascia di 1-2 righe appoggiata al bordo inferiore, scritta su fondo scuro (contrasto AA) */
+.credito{pointer-events:none;position:absolute;left:8px;top:calc(8px + var(--fh) - 24px);width:var(--fw);height:24px;display:flex;flex-direction:column;justify-content:flex-end;font-family:system-ui,sans-serif;font-size:9px;line-height:11px;color:#eef4ff;text-align:center;text-decoration:none}
+/* solo la fascia visibile apre la fonte: sopra, il tocco arriva alla scheda e vota */
+.credito span{pointer-events:auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;padding:0 3px;background:rgba(0,5,30,.86);border-top:1px solid rgba(90,150,255,.6)}
+a.credito span{text-decoration:underline;text-underline-offset:1px;text-decoration-color:rgba(238,244,255,.55)}
+a.credito:hover span{background:var(--blu2);text-decoration-color:#fff}
+a.credito:focus-visible{outline-offset:0;outline-width:2px}
 .tua{position:absolute;right:6px;top:-12px;z-index:2;display:none;font-size:8px;line-height:1;padding:6px 8px 5px;background:#fff;color:var(--nero)}
 .scheda.scelto{--c:#fff;background:var(--blu)}
 .scheda.scelto .tua{display:block}
-.scheda.scelto .sub,.scheda.scelto .credito{color:#fff}
+.scheda.scelto .sub{color:#fff}
 .scheda:has(.scelta:hover){--c:#fff}
 .comandi{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 #cat .comandi{position:sticky;bottom:0;flex-wrap:nowrap;margin:14px -16px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(0,9,58,.94);z-index:5}
@@ -137,13 +143,12 @@ footer{font-size:8px;line-height:1.8;text-align:center;color:var(--ghiaccio);pad
   .logo{font-size:34px}
   footer{font-size:9px}
   #schede{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}
-  .scheda{flex:0 0 calc((100% - 36px)/3);flex-direction:column}
+  .scheda{--fw:calc(100% - 16px);--fh:clamp(96px,19vh,200px);flex:0 0 calc((100% - 36px)/3);flex-direction:column}
   .scelta{flex-direction:column;align-items:stretch;gap:10px;text-align:center}
-  .foto{width:100%;height:clamp(96px,19vh,200px)}
+  .foto{width:100%}
   .foto.sigla{font-size:44px}
-  .testi{padding-bottom:18px}
+  .testi{align-self:auto}
   .nome{font-size:12px}
-  .credito{left:8px;text-align:center}
   #cat .comandi{margin:20px 0 0;background:transparent;padding:8px 4px}
   #legenda ul{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:24px}
   #voci{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}

@@ -122,16 +122,17 @@ function foto(nome) {
   const f = el('span', 'foto'), d = IMG[nome];
   const riquadro = () => { f.classList.add('sigla'); f.textContent = sigla(nome); };
   if (d && d.img) {
-    const i = el('img'); i.alt = ''; i.decoding = 'async'; i.onerror = () => { i.remove(); riquadro(); };
+    const i = el('img'); i.alt = ''; i.decoding = 'async'; i.onerror = () => { const c = f.closest('.scheda'); i.remove(); riquadro(); if (c) c.querySelector('.credito')?.remove(); };
     i.src = d.img; f.appendChild(i);
   } else riquadro();
   return f;
 }
-function credito(nome) {                              // fuori dal pulsante: il clic apre la fonte, non sceglie
-  const d = IMG[nome]; if (!d || !d.fonte) return null;
-  if (!/^https?:\/\//.test(d.fonteUrl || '')) return el('span', 'credito', d.fonte);
-  const a = el('a', 'credito', d.fonte); a.href = d.fonteUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = d.fonte;
-  return a;
+function credito(nome) {                              // didascalia ai piedi della foto; fuori dal pulsante: il clic apre la fonte, non sceglie
+  const d = IMG[nome]; if (!d || !d.img || !d.fonte) return null;
+  const link = /^https?:\/\//.test(d.fonteUrl || ''), c = el(link ? 'a' : 'span', 'credito');
+  c.appendChild(el('span', '', d.fonte)); c.title = d.fonte;
+  if (link) { c.href = d.fonteUrl; c.target = '_blank'; c.rel = 'noopener noreferrer'; c.setAttribute('aria-label', `${d.fonte}, fonte della foto di ${nome} (nuova scheda)`); }
+  return c;
 }
 
 /* ------------------------------------------------------------------ schermate */
