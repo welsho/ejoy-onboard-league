@@ -1,7 +1,7 @@
 /* E-JOY · il riquadro dei video di YouTube in basso a destra.
    Uso: <script src="video/video.js" data-video="league|awards|personaggi" defer></script> · che cosa mostrare sta in config.js.
    - Parte da solo senza audio (i browser bloccano l'audio finché non si tocca la pagina).
-   - Sul telefono (e nel gioco E-JoyFuFu) parte ridotto a una striscia: il video parte quando la si apre.
+   - Sul telefono parte ridotto a una striscia: il video parte quando la si apre. Sul computer parte aperto, anche nel gioco.
    - Cambiando pagina, il video in riproduzione riprende dallo stesso punto; «awards» mostra sempre il suo video.
    - Video vuoto = riquadro «Iscriviti al canale». Nelle pagine aperte come file non compare. */
 (function () {
@@ -38,14 +38,14 @@
     if (!dati || document.getElementById('ey-video')) return;
     var lista = dati.playlist || '', suo = dati.video || '';
     var iscrizione = !lista && !suo;   // ancora nessun video: riquadro «Iscriviti al canale»
-    var gioco = pagina === 'personaggi';
 
     var prima = null;
     try { prima = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
     if (prima && suo && prima.id !== suo) prima = null;   // la pagina vuole il suo video
     var segue = !iscrizione && !!(prima && prima.playing && prima.id);
 
-    var chiuso = gioco || matchMedia('(max-width:600px), (max-height:500px)').matches;
+    // sul computer parte aperto (autoplay), anche nel gioco; nel gioco il solo «Iscriviti» resta ridotto alla barra
+    var chiuso = (iscrizione && pagina === 'personaggi') || matchMedia('(max-width:600px), (max-height:500px)').matches;
     var titolo = iscrizione ? 'YOUTUBE' : segue ? 'IN ONDA' : pagina === 'awards' ? 'AWARDS' : 'VIDEO';
 
     var box = document.createElement('aside');
@@ -54,13 +54,14 @@
     box.setAttribute('aria-label', 'Video di E-JOY');
     box.innerHTML =
       '<div class="ey-barra">' +
-        '<button type="button" class="ey-apri" aria-controls="ey-corpo"><i aria-hidden="true"></i><span></span></button>' +
-        '<a class="ey-iscriviti" target="_blank" rel="noopener">ISCRIVITI</a>' +
-        '<button type="button" class="ey-chiudi" title="Chiudi" aria-label="Chiudi il video">×</button>' +
+        '<div class="ey-titolo"><i aria-hidden="true"></i><span></span></div>' +
+        '<a class="ey-iscriviti" target="_blank" rel="noopener" draggable="false">ISCRIVITI</a>' +
+        '<button type="button" class="ey-riduci" aria-controls="ey-corpo"><svg class="ey-meno" viewBox="0 0 8 7" aria-hidden="true"><path fill-rule="evenodd" d="M1 5h6v2H1z"/></svg><svg class="ey-ripristina" viewBox="0 0 8 7" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h8v7H0zM1 2v4h6V2z"/></svg></button>' +
+        '<button type="button" class="ey-chiudi" title="Chiudi" aria-label="Chiudi il video"><svg class="ey-x" viewBox="0 0 8 7" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"/></svg></button>' +
       '</div>' +
       '<div class="ey-corpo" id="ey-corpo"></div>';
-    var apri = box.querySelector('.ey-apri'), corpo = box.querySelector('.ey-corpo');
-    apri.querySelector('span').textContent = titolo;
+    var barra = box.querySelector('.ey-barra'), riduci = box.querySelector('.ey-riduci'), corpo = box.querySelector('.ey-corpo');
+    box.querySelector('.ey-titolo span').textContent = titolo;
     box.querySelector('.ey-iscriviti').href = Y.iscriviti || Y.canale;
     if (iscrizione) {
       corpo.innerHTML = '<div class="ey-card"><img alt="E-JOY" width="1772" height="525"><p>E-JOY Marco Marzocca su YouTube</p>' +
@@ -75,6 +76,48 @@
 
     document.body.appendChild(box);
     document.documentElement.classList.add('ey-con-video');
+
+    // si sposta trascinando la barra blu, come una finestra; la posizione resta anche nelle altre pagine
+    var POS = 'ejoy_video_posto_' + (pagina === 'personaggi' ? 'gioco' : 'sito');
+    var presa = null, mosso = false;
+    function metti(r, b) {   // distanza dal bordo destro e dal fondo, sempre dentro lo schermo
+      var W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+      r = Math.round(Math.max(0, Math.min(r, W - box.offsetWidth)));
+      b = Math.round(Math.max(0, Math.min(b, H - box.offsetHeight)));
+      box.style.right = r + 'px'; box.style.bottom = b + 'px';
+    }
+    function riallinea() { if (box.style.right) metti(parseFloat(box.style.right), parseFloat(box.style.bottom)); }
+    try { var posto = JSON.parse(localStorage.getItem(POS)); if (posto) metti(posto[0], posto[1]); } catch (e) {}
+    barra.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('a, button')) return;   // i tasti restano tasti
+      var q = box.getBoundingClientRect();
+      presa = { x: e.clientX, y: e.clientY, id: e.pointerId,
+        r: document.documentElement.clientWidth - q.right, b: document.documentElement.clientHeight - q.bottom };
+      mosso = false;
+      try { barra.setPointerCapture(e.pointerId); } catch (er) {}   // anche con uno strappo veloce il riquadro segue
+    });
+    barra.addEventListener('pointermove', function (e) {
+      if (!presa || e.pointerId !== presa.id) return;
+      var dx = e.clientX - presa.x, dy = e.clientY - presa.y;
+      if (!mosso) {
+        if (Math.abs(dx) + Math.abs(dy) < 5) return;
+        mosso = true; box.classList.add('ey-trascina');
+      }
+      metti(presa.r - dx, presa.b - dy);
+    });
+    function lascia(e) {
+      if (!presa || e.pointerId !== presa.id) return;
+      presa = null; box.classList.remove('ey-trascina');
+      if (mosso) try { localStorage.setItem(POS, JSON.stringify([parseFloat(box.style.right), parseFloat(box.style.bottom)])); } catch (er) {}
+      setTimeout(function () { mosso = false; }, 0);
+    }
+    barra.addEventListener('pointerup', lascia);
+    barra.addEventListener('pointercancel', lascia);
+    // ridotta, un tocco sulla barra la riapre (se non la si stava spostando)
+    barra.addEventListener('click', function (e) {
+      if (!mosso && !e.target.closest('a, button') && box.classList.contains('ey-chiuso')) cambia();
+    });
+    addEventListener('resize', riallinea);
 
     var pl = null, creato = false, partito = false, timer = 0;
 
@@ -120,6 +163,8 @@
             salva();
             // finito il video ripreso da un'altra pagina, si torna alla playlist
             if (e.data === 0 && lista && unico) { unico = ''; pl.loadPlaylist({ listType: 'playlist', list: lista }); }
+            // nel gioco, finito il video il riquadro si richiude a striscia e libera le schede
+            if (e.data === 0 && pagina === 'personaggi') riduciA(true);
           }
         } };
         if (unico) opz.videoId = unico;
@@ -130,13 +175,23 @@
 
     function stato() {
       var c = box.classList.contains('ey-chiuso');
-      apri.setAttribute('aria-expanded', String(!c));
-      apri.title = c ? 'Apri il riquadro' : 'Riduci il riquadro';
+      riduci.setAttribute('aria-expanded', String(!c));
+      riduci.title = c ? 'Ripristina' : 'Riduci';
+      riduci.setAttribute('aria-label', c ? 'Apri il riquadro del video' : 'Riduci il riquadro del video');
     }
+    // riduce o riapre; se la finestra è stata spostata, la barra resta dov'è (come su Windows)
+    function riduciA(giu) {
+      var q = box.getBoundingClientRect(), spostata = !!box.style.bottom;
+      box.classList.toggle('ey-chiuso', giu); stato();
+      if (spostata) metti(document.documentElement.clientWidth - q.left - box.offsetWidth, document.documentElement.clientHeight - q.top - box.offsetHeight);
+      if (!giu) crea();
+    }
+    function cambia() { riduciA(!box.classList.contains('ey-chiuso')); }
     function chiudi() {
       clearInterval(timer);
       removeEventListener('pagehide', salva);
       removeEventListener('pageshow', torna);
+      removeEventListener('resize', riallinea);
       pl = null;
       box.remove();
       document.documentElement.classList.remove('ey-con-video');
@@ -144,10 +199,7 @@
     // tornando indietro col browser la pagina è quella di prima: si rifà il riquadro dal punto salvato
     function torna(e) { if (e.persisted) { chiudi(); monta(); } }
 
-    apri.onclick = function () {
-      box.classList.toggle('ey-chiuso'); stato();
-      if (!box.classList.contains('ey-chiuso')) crea();
-    };
+    riduci.onclick = cambia;
     box.querySelector('.ey-chiudi').onclick = function () {
       try { if (!iscrizione) sessionStorage.removeItem(KEY); } catch (e) {}   // chiuso: la pagina dopo non lo riprende
       chiudi();
