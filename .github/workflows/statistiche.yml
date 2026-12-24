@@ -1,0 +1,41 @@
+# Ogni 15 minuti legge i contatori delle partite giocate sul sito (E-JoyFuFu, copia pubblica)
+# e pubblica le percentuali nel ramo "statistiche": il gioco le mostra a fine partita.
+# Il ramo contiene solo i JSON (un commit solo, riscritto ogni volta): main e Pages non vengono toccati.
+# A mano: Actions > "Statistiche E-JoyFuFu" > Run workflow.
+name: Statistiche E-JoyFuFu
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: statistiche
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Legge i contatori
+        run: node .github/statistiche/aggrega.mjs "$RUNNER_TEMP/statistiche"
+      - name: Pubblica nel ramo statistiche (solo se i numeri sono cambiati)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/statistiche"
+          cambiato=0
+          for f in *.json; do
+            nuovo=$(jq -c 'del(.aggiornato)' "$f")
+            vecchio=$(curl -fsS "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/statistiche/$f?x=$RANDOM" 2>/dev/null | jq -c 'del(.aggiornato)' 2>/dev/null || echo "")
+            [ "$nuovo" != "$vecchio" ] && cambiato=1
+          done
+          if [ "$cambiato" = 0 ]; then echo "Nessuna partita nuova: non pubblico."; exit 0; fi
+          git init -q
+          git checkout -q -b statistiche
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Statistiche E-JoyFuFu"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" statistiche
+          echo "Pubblicate."

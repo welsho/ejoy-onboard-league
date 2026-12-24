@@ -1,0 +1,22 @@
+/* E-JOY · versione di Natale (si spegne da sola dopo il 6 gennaio 2027: vedi natale.js) */
+.nv-neve { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; image-rendering: pixelated; }
+.nv-gioco .nv-neve { position: absolute; z-index: auto; }
+
+/* neve posata su tasti e riquadri */
+.nv-cap { position: absolute; display: block; max-width: none; max-height: none; margin: 0; pointer-events: none; z-index: 1; image-rendering: pixelated; }
+
+/* cappello di Babbo Natale su Marco (misure in % della foto) */
+.hero .photo.nv-marco { position: relative; }
+.hero .photo .nv-cappello { position: absolute; left: 18%; top: -25.5%; width: 54%; height: auto; pointer-events: none; image-rendering: pixelated; filter: drop-shadow(3px 4px 0 rgba(1, 4, 40, .35)); }
+
+/* lucine sotto la testata della home (programma e giochi le hanno già) */
+.nv-lucine { height: 12px; background:
+  radial-gradient(circle at 50% 70%, #ff0011 0 4px, transparent 5px) 0 0 / 36px 12px,
+  radial-gradient(circle at 50% 70%, #1fbcf0 0 4px, transparent 5px) 12px 0 / 36px 12px,
+  radial-gradient(circle at 50% 70%, #ffd84a 0 4px, transparent 5px) 24px 0 / 36px 12px,
+  linear-gradient(#b1cace, #b1cace) 0 2px / 100% 2px no-repeat; }
+
+/* gioco: neve solo sui pulsanti in alto (le schede restano pulite) */
+.nv-gioco #pub .btn { position: relative; }
+.nv-gioco #pub .btn::before { content: ''; position: absolute; left: -6px; right: -6px; top: -14px; height: 27px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='27' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 9H6V6H15V3H30V6H39V9H48V15H0Z'/%3E%3Cpath fill='%23b1cace' d='M0 15H48V18H0Z'/%3E%3Cpath fill='%23fff' d='M9 15H15V21H12V24H9ZM33 15H39V18H36V21H33Z'/%3E%3Cpath fill='%23b1cace' d='M12 18H15V21H12ZM9 24H12V27H9ZM36 18H39V21H36Z'/%3E%3C/svg%3E") repeat-x 0 0; }

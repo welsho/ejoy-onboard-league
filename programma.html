@@ -32,6 +32,7 @@ a:hover { color: #fff; }
 .sfondo { position: fixed; inset: 0; pointer-events: none; z-index: -1;
   background-image: linear-gradient(rgba(130,180,255,.08) 2px, transparent 2px), linear-gradient(90deg, rgba(130,180,255,.08) 2px, transparent 2px);
   background-size: 48px 48px; }
+html:not(.natale) :is(.neve, .lucine) { display: none; } /* solo col Natale acceso: natale/natale.js */
 .neve { position: fixed; inset: -200px 0 0; pointer-events: none; z-index: -1; opacity: .7;
   background-image:
     radial-gradient(circle, #fff 0 2px, transparent 2.5px),
@@ -302,5 +303,6 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
   }
 })();
 </script>
+<script src="natale/natale.js" defer></script>
 </body>
 </html>

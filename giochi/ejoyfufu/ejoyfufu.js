@@ -85,7 +85,8 @@ function latoVinto() { const w = vincitore(S.r, S.m); if (w == null) return 0; r
 const haProgressi = () => !!S.ord;
 
 function mescola(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function sorteggio() {                              // casuale, ma le teste di serie (i primi dell'elenco) non si incontrano subito
+function sorteggio() {                              // regia: casuale, ma le teste di serie (i primi dell'elenco) non si incontrano subito
+  if (PUBBLICO) return mescola([...Array(N).keys()]);      // sito: completamente casuale
   const T = lim(+D.teste || 0, 0, N / 2), gr = T <= N / 4 ? 4 : 2, nG = N / gr;
   const ord = new Array(N).fill(null), gruppi = mescola([...Array(nG).keys()]);
   mescola([...Array(T).keys()]).forEach((g, k) => { ord[gruppi[k] * gr + Math.floor(Math.random() * gr)] = g; });
@@ -94,7 +95,73 @@ function sorteggio() {                              // casuale, ma le teste di s
   return ord;
 }
 
+/* ------------------------------------------------------------------ statistiche del pubblico (solo copia pubblica)
+   Scrittura: contatori Abacus (w-<id> vinta, l-<id> persa, c-<id> campione, partite). Lettura: un JSON aggregato sul ramo «statistiche»
+   del sito, più quello che questo browser ha spedito dopo l'ultimo aggiornamento. In locale o con ?stat=prova si usa il namespace «-collaudo». */
+const COLLAUDO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || QS.get('stat') === 'prova';
+const NS = 'ejoyfufu-pub-' + ID + (COLLAUDO ? '-collaudo' : '');
+const K_CODA = KEY + '_coda', K_INVIATI = KEY + '_inviati';
+const memoria = {};                                          // di riserva, se il browser non lascia salvare
+function lista(k) { try { const a = JSON.parse(localStorage.getItem(k)); if (Array.isArray(a)) return a; } catch (e) {} return memoria[k] || []; }
+function scrivi(k, a) { memoria[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
+let aggregato = null, tCoda = 0, fermo = 0;
+function parti(ms) { if (!tCoda && lista(K_CODA).length) tCoda = setTimeout(spedisciUno, Math.max(ms, fermo - Date.now())); }
+function spedisciUno() {                             // una richiesta ogni 400 ms (il servizio ne accetta 30 ogni 10 secondi), 3 tentativi, errori silenziosi
+  tCoda = 0;
+  const coda = lista(K_CODA), x = coda.shift(); if (!x) return;
+  scrivi(K_CODA, coda);                              // si toglie prima di spedire: meglio un voto perso che contato due volte
+  const riprova = () => {                            // dopo un errore (di solito troppe richieste) si ferma tutta la coda, poi si riparte da questa
+    x.p = (x.p || 0) + 1; if (x.p < 3) scrivi(K_CODA, [x].concat(lista(K_CODA)));
+    clearTimeout(tCoda); tCoda = 0; fermo = Date.now() + (x.p === 1 ? 5000 : 11000); parti(400);
+  };
+  try {
+    fetch('https://abacus.jasoncameron.dev/hit/' + x.n + '/' + x.k, { keepalive: true })
+      .then(r => { if (!r.ok) throw 0; scrivi(K_INVIATI, lista(K_INVIATI).concat({ t: Date.now(), n: x.n, k: x.k }).slice(-600)); parti(400); })
+      .catch(riprova);
+  } catch (e) { riprova(); }
+}
+function accoda(chiavi) { scrivi(K_CODA, lista(K_CODA).concat(chiavi.map(k => ({ n: NS, k }))).slice(-600)); parti(0); }
+const nuovoId = () => Math.random().toString(36).slice(2, 10);
+function registraSfida(r, m) {                       // una scelta diventata definitiva: si spedisce una volta sola per partita
+  if (!PUBBLICO || !S.ord) return;
+  const w = vincitore(r, m), k = chiave(r, m); if (w == null) return;
+  S.pid = S.pid || nuovoId(); S.spedite = S.spedite || {};
+  if (S.spedite[k]) return;
+  const perde = coppia(r, m).find(g => g !== w);
+  S.spedite[k] = 1; salva(); accoda(['w-' + G[w].id, 'l-' + G[perde].id]);
+}
+function registraFine() {
+  const camp = PUBBLICO && S.ord ? vincitore(R - 1, 0) : null; if (camp == null) return;
+  for (let r = 0; r < R; r++) for (let m = 0; m < sfide(r); m++) registraSfida(r, m);
+  if (S.spedite.fine) return;
+  S.spedite.fine = 1; salva(); accoda(['c-' + G[camp].id, 'partite']);
+}
+function conti() {                                   // aggregato + eventi di questo browser non ancora compresi (spediti dopo «aggiornato» o ancora in coda)
+  const da = aggregato ? Date.parse(aggregato.aggiornato) || 0 : 0, p = {};
+  const di = id => p[id] || (p[id] = { w: 0, l: 0, c: 0 });
+  let partite = aggregato ? +aggregato.partite || 0 : 0;
+  if (aggregato && aggregato.p) for (const id in aggregato.p) { const a = aggregato.p[id] || {}, b = di(id); b.w = +a.w || 0; b.l = +a.l || 0; b.c = +a.c || 0; }
+  lista(K_INVIATI).filter(x => x.t > da).concat(lista(K_CODA)).forEach(x => {
+    if (x.n !== NS) return;
+    if (x.k === 'partite') { partite++; return; }
+    const m = /^([wlc])-(.+)$/.exec(x.k); if (m) di(m[2])[m[1]]++;
+  });
+  return { partite, di };
+}
+function caricaStatistiche() {
+  if (!PUBBLICO) return;
+  parti(400);                                        // quello rimasto in coda da prima
+  fetch('https://raw.githubusercontent.com/welsho/ejoy-onboard-league/statistiche/' + ID + '.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.p) { aggregato = d; if ($('#perc') && $('#perc').open) riempiPercentuali(); if (S.fase === 'sfida') aggiorna(); } })
+    .catch(() => {});
+}
+
 S = leggi() || nuovo();
+if (PUBBLICO && S.ord && vincitore(R - 1, 0) != null) {   // sito: ricaricando a partita finita si riparte da capo, con un sorteggio nuovo
+  if (S.pid) registraFine();
+  S = nuovo(); salva();
+}
 (() => {                                           // dopo un ricarico: i voti scaduti si chiudono, quello in corso riprende
   const ora = Date.now(), cur = chiave(S.r, S.m);
   for (const k in S.voti) {
@@ -162,6 +229,20 @@ function figura(p, cls) {
   }
   return box;
 }
+// sito: sul nome (scheda e podio) i link alla wiki del personaggio, campo «wiki: [{t, u}]» (t = pezzo esatto del nome). Il link non sceglie la scheda.
+function nomeConLink(el, p) {
+  el.textContent = '';
+  let resto = p.nome;
+  for (const w of (PUBBLICO && Array.isArray(p.wiki) ? p.wiki : [])) {
+    const i = resto.indexOf(w.t); if (i < 0 || !/^https?:\/\//i.test(w.u || '')) continue;
+    el.append(resto.slice(0, i));
+    const a = document.createElement('a'); a.className = 'wiki'; a.href = w.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = w.t; a.title = 'Apri la wiki (nuova scheda)';
+    ['click', 'pointerdown', 'touchstart'].forEach(t => a.addEventListener(t, e => { e.stopPropagation(); if (t === 'click') setTimeout(() => a.blur(), 0); }, { passive: true }));
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); });
+    el.append(a); resto = resto.slice(i + w.t.length);
+  }
+  el.append(resto);
+}
 function adatta(el, max, min) {                     // rimpicciolisce il carattere finché il testo entra nel suo riquadro
   let f = max; el.style.fontSize = f + 'px';
   while (f > min && el.scrollWidth > el.clientWidth + 1) { f -= 1; el.style.fontSize = f + 'px'; }
@@ -206,7 +287,7 @@ $('#isub').textContent = D.sottotitolo || '';
 function renderIntro() {
   adatta($('#ititolo'), 48, 24);
   const base = durata(0), sec = ms => Math.round(ms / 1000);
-  $('#inota').textContent = PUBBLICO ? `${N} ${D.plurale || 'IN GARA'} · ${N - 1} SFIDE UNO CONTRO UNO · ALLA FINE VINCE CHI DICI TU` : `${sec(base)} SECONDI A SFIDA${R > 2 && DURS !== base ? ' · ' + sec(DURS) + ' IN SEMIFINALE' : ''}${DURF !== base ? ' · ' + sec(DURF) + ' IN FINALE' : ''} · UN VOTO A TESTA, VALE L’ULTIMO`;
+  $('#inota').textContent = PUBBLICO ? `${N} ${D.plurale || 'IN GARA'} · ${N / 2} SFIDE UNO CONTRO UNO · ALLA FINE VINCE CHI DICI TU` : `${sec(base)} SECONDI A SFIDA${R > 2 && DURS !== base ? ' · ' + sec(DURS) + ' IN SEMIFINALE' : ''}${DURF !== base ? ' · ' + sec(DURF) + ' IN FINALE' : ''} · UN VOTO A TESTA, VALE L’ULTIMO`;
   const rip = !!S.torna || haProgressi();
   let n = `${N} ${D.plurale || 'IN GARA'}`;
   if (haProgressi()) n = vincitore(R - 1, 0) != null ? 'PARTITA FINITA' : `${turno(S.r)} · SFIDA ${S.m + 1} DI ${sfide(S.r)}`;
@@ -254,13 +335,14 @@ function carta(el, p, lato) {                       // immagine, nome, una riga 
   el.innerHTML = `<div class="foto"></div><div class="cmd">!${lato}</div>
     <div class="bollo bchat"><small>${esc(TX.sceglie)}</small><b></b></div>
     <div class="bollo bpassa">${esc(S.r === R - 1 ? TX.campione : TX.passa)}</div>
-    <div class="nome"><span>${esc(p.nome)}</span></div>
+    <div class="nome"><span></span></div>
     <div class="info">${esc(p.riga || '')}</div>
     <div class="battuta">${esc(p.battuta || '')}</div>
     <div class="voto"><div class="pc">–</div><div class="br"><i></i></div><div class="nv"></div></div>
-    <div class="scegli"><span>SCEGLI</span></div>`;
+    <div class="scegli"><span>SCEGLI</span></div>
+    <div class="quota nasc"></div>`;
   el.querySelector('.foto').appendChild(figura(p));
-  const nm = el.querySelector('.nome span'); let f = 32; nm.style.fontSize = f + 'px';
+  const nm = el.querySelector('.nome span'); nomeConLink(nm, p); let f = 32; nm.style.fontSize = f + 'px';
   while (f > 16 && nm.scrollHeight > 100) { f -= 4; nm.style.fontSize = f + 'px'; }      // il nome sta su due righe: se è più lungo si stringe
   adatta(el.querySelector('.info'), 24, 14); adatta(el.querySelector('.battuta'), 24, 14);
 }
@@ -323,7 +405,14 @@ function aggiorna() {
   $('#sstato').textContent = lv ? 'DECISO!' : ultimi ? 'ULTIMI VOTI' : { attesa: 'TRA POCO', aperto: 'VOTA ORA', pausa: 'IN PAUSA', chiuso: 'VOTO CHIUSO' }[v.stato];
   document.querySelectorAll('#sospiti .cv').forEach(c => { c.dataset.l = v.osp[c.dataset.j] || 0; });
   $('#sdot').className = 'dot ' + (chat.stato === 'on' ? 'on' : chat.stato === 'att' ? 'att' : '');
-  if (PUBBLICO) { const fatte = S.vinc.reduce((a, x) => a + x.filter(y => y != null).length, 0); $('#pnum').textContent = `${fatte} SU ${N - 1} FATTE`; $('#pbar').style.width = (fatte / (N - 1) * 100).toFixed(1) + '%'; }
+  if (PUBBLICO) { const fatte = S.vinc.reduce((a, x) => a + x.filter(y => y != null).length, 0); $('#pnum').textContent = `SFIDA ${S.m + 1} SU ${sfide(S.r)} · ${turno(S.r)}`; $('#pbar').style.width = (fatte / (N - 1) * 100).toFixed(1) + '%';
+    const st = lv ? conti() : null;                  // a scelta fatta: come ha scelto il pubblico (da 3 sfide in su)
+    coppia(S.r, S.m).forEach((gi, k) => {
+      const q = $('#c' + (k + 1) + ' .quota'), x = st && st.di(G[gi].id), ok = x && x.w + x.l >= 3;
+      q.classList.toggle('nasc', !ok);
+      if (ok) q.innerHTML = `<b>VINCE IL ${Math.round(x.w / (x.w + x.l) * 100)}%</b><small>DELLE SUE SFIDE</small>`;
+    });
+  }
   tempo(); regia();
 }
 let ultimoTic = -1;
@@ -475,7 +564,7 @@ function renderCampione() {
     const p = G[gi], d = document.createElement('div'); d.className = 'pd ' + cls;
     d.innerHTML = `<div class="et">${et}</div>`;
     d.appendChild(figura(p));
-    const t = document.createElement('div'); t.className = 'targa'; t.innerHTML = `<span>${esc(p.nome)}</span>`; d.appendChild(t);
+    const t = document.createElement('div'); t.className = 'targa'; t.innerHTML = '<span></span>'; nomeConLink(t.firstChild, p); d.appendChild(t);
     box.appendChild(d); adatta(t.firstChild, max, 12);
   };
   posto(fin.find(g => g !== camp), 'secondo', '2° POSTO', 24);
@@ -485,6 +574,35 @@ function renderCampione() {
   for (let i = 0; i < 60; i++) { const c = document.createElement('i'), g = [12, 18, 24][i % 3]; c.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${g}px;height:${g}px;background:${['#19c8f0', '#ff535c', '#fff', '#0064ff'][i % 4]};animation-delay:${(Math.random() * 4).toFixed(2)}s;animation-duration:${(3 + Math.random() * 3).toFixed(2)}s`; co.appendChild(c); }
   if (PUBBLICO) { const et = box.querySelector('.primo .et'); if (et) adatta(et, 24, 14); confrontoLive(camp); }
 }
+/* ------------------------------------------------------------------ pannello «PERCENTUALI» (copia pubblica): sta fuori dal palco, così si legge anche sul telefono */
+function apriPercentuali() {
+  let d = $('#perc');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'perc'; d.setAttribute('aria-label', 'Come ha scelto il pubblico');
+    d.innerHTML = '<div class="ptesta"><div><h2></h2><p>aggiornate ogni 15 minuti circa</p></div><button class="px" aria-label="Chiudi">✕</button></div><ol></ol>';
+    d.querySelector('.px').onclick = () => d.close();
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  riempiPercentuali(); if (!d.open) d.showModal(); d.querySelector('ol').scrollTop = 0;
+}
+function riempiPercentuali() {
+  const d = $('#perc'), st = conti(), camp = S.ord ? vincitore(R - 1, 0) : null, ol = d.querySelector('ol'), su = ol.scrollTop;
+  d.querySelector('h2').textContent = `COME HA SCELTO IL PUBBLICO · SU ${st.partite} ${st.partite === 1 ? 'PARTITA' : 'PARTITE'}`;
+  const righe = G.map((p, i) => { const x = st.di(p.id), n = x.w + x.l; return { p, i, win: n ? x.w / n : -1, camp: st.partite ? Math.min(1, x.c / st.partite) : 0 }; })
+    .sort((a, b) => b.win - a.win || b.camp - a.camp || a.i - b.i);
+  ol.innerHTML = '';
+  righe.forEach((x, k) => {
+    const li = document.createElement('li'), pc = x.win < 0 ? null : Math.round(x.win * 100); li.className = x.i === camp ? 'mio' : '';
+    li.innerHTML = `<span class="pos">${k + 1}</span><div class="mini"></div><div class="chi">${x.i === camp ? '<em>IL TUO CAMPIONE</em>' : ''}<span class="nm"></span>
+      <div class="barra"><u><i style="width:${pc || 0}%"></i></u><b>${pc == null ? '–' : pc + '%'}</b></div><span class="cn">CAMPIONE NEL ${Math.round(x.camp * 100)}%</span></div>`;
+    const f = figura(x.p, 'copri'), cr = f.querySelector('.cred'); li.querySelector('.mini').appendChild(f);
+    if (cr) li.querySelector('.chi').appendChild(cr);          // la fonte dell'immagine resta scritta, sotto i numeri
+    nomeConLink(li.querySelector('.nm'), x.p); ol.appendChild(li);
+  });
+  ol.scrollTop = su;
+}
+
 let liveChiesto = false;
 function confrontoLive(camp) {                       // copia pubblica: a live fatta, accanto al podio compare chi ha vinto in diretta (file risultati/<id>.js)
   const box = $('#plive');
@@ -554,7 +672,7 @@ function renderTab() {
   if (camp != null) box.querySelector('.bf').appendChild(figura(G[camp]));
   box.querySelectorAll('.sl').forEach(e => { let f = parseFloat(e.style.fontSize); while (f > 7 && e.scrollWidth > e.clientWidth + 1) { f -= 1; e.style.fontSize = f + 'px'; } });   // i nomi lunghi si stringono
   const fatte = S.vinc.reduce((a, v) => a + v.filter(x => x != null).length, 0);
-  $('#bsub').textContent = camp != null ? 'PARTITA FINITA' : `${turno(S.r)} · ${fatte} SFIDE SU ${N - 1}`;
+  $('#bsub').textContent = camp != null ? 'PARTITA FINITA' : PUBBLICO ? `SFIDA ${S.m + 1} SU ${sfide(S.r)} · ${turno(S.r)}` : `${turno(S.r)} · ${fatte} SFIDE SU ${N - 1}`;
 }
 
 /* ------------------------------------------------------------------ navigazione */
@@ -568,6 +686,7 @@ function avanti() {
   else if (S.fase === 'sfida') {
     const v = V(), st = v.stato;
     if (latoVinto()) {
+      registraSfida(S.r, S.m); if (S.r === R - 1) registraFine();
       if (S.m + 1 < sfide(S.r)) vai('sfida', S.r, S.m + 1);
       else if (S.r + 1 < R) vai('cartello', S.r + 1, 0);
       else vai('campione');
@@ -591,7 +710,7 @@ function indietro() {
   else if (S.fase === 'campione') vai('sfida', R - 1, 0);
 }
 function inizia() {
-  S = nuovo(); S.ord = sorteggio(); S.vinc = [...Array(R)].map((_, r) => new Array(sfide(r)).fill(null));
+  S = nuovo(); S.pid = nuovoId(); S.spedite = {}; S.ord = sorteggio(); S.vinc = [...Array(R)].map((_, r) => new Array(sfide(r)).fill(null));
   if (QS.get('chat') !== 'no') collegaDaCampo(); visti = ''; vai('cartello', 0, 0); suono.apre();
 }
 function riprendi() {
@@ -738,6 +857,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 if (PUBBLICO) {                                      // copia pubblica: tre pulsanti in alto, ANNULLA e RIGIOCA; i cartelli e il tabellone si superano con un tocco
   $('#ptab').onclick = e => { e.stopPropagation(); tabellone(); }; $('#psuoni').onclick = () => suoni(); $('#prigioca').onclick = inizia;
   document.querySelectorAll('.pannulla').forEach(b => { b.onclick = annullaScelta; });
+  const bp = document.createElement('button'); bp.className = 'btn'; bp.id = 'pperc'; bp.textContent = 'PERCENTUALI'; bp.onclick = apriPercentuali; $('#prigioca').after(bp);
   const esci = document.documentElement.dataset.esci; if (esci) $('#pesci').href = esci; else $('#pesci').classList.add('nasc');
   $('#cartello').addEventListener('click', e => { if (!e.target.closest('a') && Date.now() - tFase > 600) avanti(); });
   $('#tabellone').addEventListener('click', () => tabellone(false));
@@ -771,6 +891,7 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') collegaDaCampo(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, cod = e.code;
+  if (PUBBLICO && $('#perc') && $('#perc').open) return;      // pannello percentuali aperto: ESC lo chiude (da sé), gli altri tasti non giocano
   if (PUBBLICO) {                                    // copia pubblica: frecce = scegli a sinistra o a destra, INVIO = avanti. Nessun tasto di regia
     const tab = $('#tabellone').classList.contains('on'), scelta = S.fase === 'sfida' && !tab && !latoVinto();
     if (k === 'Escape') tabellone(false);
@@ -847,7 +968,7 @@ canaleIniziale = canaleIniziale || LIVE;
 $('#canale').value = canaleIniziale;
 if (PUBBLICO || QS.get('chat') === 'no') statoChat('off'); else collega(canaleIniziale);
 
-render(); programmaVoto();
+render(); programmaVoto(); caricaStatistiche();
 if (!PUBBLICO) spedisci(istantanea());                 // «eccomi» anche alle regie aperte in questo stesso browser
 window.EJOYFUFU_GIOCO = { risultato, salvaRisultato, vota, passa, votoOspite, avanti, indietro, stato: () => S, esito: () => esito(V()) };      // per le prove dalla console
 }
