@@ -135,6 +135,8 @@ details li { margin: 6px 0; }
 .pl .chip { min-width: 40px; height: 28px; font-size: 10px; }
 
 /* footer */
+a.asm { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.asm:hover { color: var(--yellow); }
 footer { margin-top: 40px; }
 .social { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 36px; }
 .social a { font-family: var(--pixel); font-size: 10px; color: #fff; text-decoration: none; background: var(--panel2); padding: 16px 14px; border-left: 6px solid var(--blue); min-height: 44px; display: flex; flex-direction: column; gap: 8px; }
@@ -181,7 +183,7 @@ footer { margin-top: 40px; }
     <a href="#top" aria-label="E-JOY onBoard League, inizio pagina"><img src="assets/ejoy-onboard.png" alt="E-JOY On Board"></a>
     <nav class="nav" aria-label="Sezioni">
       <a href="programma.html">PROGRAMMA</a>
-      <a href="giochi.html">GIOCHI</a>
+      <a href="giochi.html">E-GIOCHI</a>
       <a href="#gioca">GIOCA</a>
       <a href="#regole">REGOLE</a>
       <a href="#classifica">CLASSIFICA</a>
@@ -199,7 +201,7 @@ footer { margin-top: 40px; }
           <img class="league" src="assets/league.png" alt="League">
         </div>
         <h1>Sfida Marco Marzocca<br>a Board Game Arena</h1>
-        <p class="lead">Almeno ogni domenica Marco va in live su Twitch, apre i tavoli e si gioca ai giochi da tavolo. Voi contro di lui. Con <b>Asmodee Italia</b>.</p>
+        <p class="lead">Almeno ogni domenica Marco va in live su Twitch, apre i tavoli e si gioca ai giochi da tavolo… ma sul browser! Voi contro di lui. Con <b><a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a></b>.</p>
         <div class="btns">
           <a class="btn red" href="#gioca">COME SI GIOCA</a>
           <a class="btn ghost" id="cta-twitch" href="#">GUARDA SU TWITCH</a>
@@ -295,10 +297,10 @@ footer { margin-top: 40px; }
   </div>
   <div class="stripes" aria-hidden="true">
     <div class="s"><i style="background:#ffbb01"></i><i style="background:#fe0000"></i><i style="background:#02afff"></i></div>
-    <img src="assets/asmodee.png" alt="">
+    <a href="https://www.asmodee.it/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/asmodee.png" alt=""></a>
     <img class="emo" src="assets/cassiodoro.png" alt="">
   </div>
-  <div class="wrap fine">E-JOY onBoard League è un'iniziativa del canale E-JOY di Marco Marzocca in collaborazione con Asmodee Italia. Partecipazione gratuita, nessun acquisto richiesto. Board Game Arena, Twitch e i giochi citati appartengono ai rispettivi proprietari.</div>
+  <div class="wrap fine">E-JOY onBoard League è un'iniziativa del canale E-JOY di Marco Marzocca in collaborazione con <a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>. Partecipazione gratuita, nessun acquisto richiesto. Board Game Arena, Twitch e i giochi citati appartengono ai rispettivi proprietari.</div>
 </footer>
 
 <script src="data.js"></script>
@@ -406,7 +408,8 @@ footer { margin-top: 40px; }
     ['ig', 'INSTAGRAM', '@marcomarzocca', L.instagram],
     ['tt', 'TIKTOK', '@marcomarzoccaofficial', L.tiktok],
     ['fb', 'FACEBOOK', 'Marco Marzocca', L.facebook],
-    ['as', 'ASMODEE ITALIA', '@asmodee_it', L.asmodee],
+    ['as', 'INSTAGRAM ASMODEE ITALIA', '@asmodee_it', L.asmodee],
+    ['as', 'ASMODEE ITALIA', 'asmodee.it', L.asmodeeSito],
     ['tw', 'BOARD GAME ARENA', 'Gruppo E-JOY', L.bgaGroup],
     ['as', 'PROGRAMMA', 'Le live della settimana', 'programma.html']
   ];

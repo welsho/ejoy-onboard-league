@@ -36,14 +36,25 @@ async function leggi(ns, chiave) {
 
 const tornei = leggiJs(path.join(RADICE, 'elenco.js'), 'EJOYFUFU_PUBBLICI') || [];
 fs.mkdirSync(OUT, { recursive: true });
+let n = 0;
+const conta = async (ns, k) => { if (++n % 25 === 0) await pausa(10500); else await pausa(150); return leggi(ns, k); };   // max 30 richieste ogni 10 s
+
+// E-JOY Awards (giochi/ejoy-awards): v-<categoria>-<candidato> = voti del pubblico, partite = schede finite
+const AW = 'giochi/ejoy-awards/dati.js';
+if (fs.existsSync(AW)) {
+  const cat = (leggiJs(AW, 'EJOY_TGA') || {}).categorie || [], ns = 'ejoyawards-pub-tga2026', aggiornato = new Date().toISOString();
+  const partite = await conta(ns, 'partite'), v = [];
+  for (let i = 0; i < cat.length; i++) { const r = []; for (let j = 0; j < cat[i].cand.length; j++) r.push(await conta(ns, `v-${i + 1}-${j + 1}`)); v.push(r); }
+  fs.writeFileSync(path.join(OUT, 'ejoy-awards.json'), JSON.stringify({ torneo: 'ejoy-awards', aggiornato, partite, v }) + '\n');
+  console.log(`ejoy-awards: ${partite} schede, ${v.flat().reduce((a, x) => a + x, 0)} voti del pubblico`);
+}
+
 for (const t of tornei) {
   const D = (leggiJs(path.join(RADICE, 'tornei', t.id, 'dati.js'), 'EJOYFUFU') || {})[t.id];
   if (!D) continue;
   const ns = 'ejoyfufu-pub-' + t.id, aggiornato = new Date().toISOString(), p = {};
-  let n = 0;
-  const conta = async k => { if (++n % 25 === 0) await pausa(10500); else await pausa(150); return leggi(ns, k); };   // max 30 richieste ogni 10 s
-  const partite = await conta('partite');
-  for (const c of D.concorrenti || []) p[c.id] = { w: await conta('w-' + c.id), l: await conta('l-' + c.id), c: await conta('c-' + c.id) };
+  const partite = await conta(ns, 'partite');
+  for (const c of D.concorrenti || []) p[c.id] = { w: await conta(ns, 'w-' + c.id), l: await conta(ns, 'l-' + c.id), c: await conta(ns, 'c-' + c.id) };
   const dati = { torneo: t.id, aggiornato, partite, p };
   fs.writeFileSync(path.join(OUT, t.id + '.json'), JSON.stringify(dati) + '\n');
   console.log(`${t.id}: ${partite} partite, ${Object.values(p).reduce((a, x) => a + x.w, 0)} sfide registrate`);

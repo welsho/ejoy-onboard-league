@@ -139,8 +139,10 @@ section { padding: 28px 0; }
 .lega h2 { font-family: var(--pixel); font-weight: 400; font-size: 15px; line-height: 1.6; margin: 0 0 10px; }
 .lega p { margin: 0 0 16px; color: var(--soft); }
 
+a.asm { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.asm:hover { color: var(--yellow); }
 footer { padding: 36px 0 48px; color: var(--dim); font-size: 13px; }
-footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; font-family: var(--pixel); font-size: 10px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; font-family: var(--pixel); font-size: 10px; }
 footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
 
 @media (max-width: 760px) {
@@ -173,7 +175,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
     <a href="#top" aria-label="E-JOY, programma della settimana, inizio pagina"><img src="assets/ejoy.png" alt="E-JOY"></a>
     <nav class="nav" aria-label="Sito">
       <a href="programma.html" aria-current="page">PROGRAMMA</a>
-      <a href="giochi.html">GIOCHI</a>
+      <a href="giochi.html">E-GIOCHI</a>
       <a href="index.html">LEAGUE</a>
       <a href="index.html#classifica">CLASSIFICA</a>
       <a data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">TWITCH</a>
@@ -193,7 +195,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
         <div class="btns">
           <a class="btn red" data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">GUARDA SU TWITCH</a>
           <a class="btn ghost" href="index.html">E-JOY ONBOARD LEAGUE</a>
-          <a class="btn ghost" href="giochi.html">GIOCHI</a>
+          <a class="btn ghost" href="giochi.html">E-GIOCHI</a>
         </div>
         <p class="prossima" id="prossima" hidden></p>
       </div>
@@ -215,7 +217,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
         <img src="assets/ejoy-onboard.png" alt="E-JOY On Board">
         <div>
           <h2>E-JOY ONBOARD LEAGUE</h2>
-          <p>In live si gioca a Board Game Arena contro Marco, con Asmodee Italia. È gratis: iscriviti e scala la classifica.</p>
+          <p>In live si gioca a Board Game Arena contro Marco, con <a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>. È gratis: iscriviti e scala la classifica.</p>
           <div class="btns">
             <a class="btn red" href="index.html#gioca">COME SI GIOCA</a>
             <a class="btn ghost" href="index.html#classifica">CLASSIFICA</a>
@@ -232,8 +234,10 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
       <a data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">TWITCH</a>
       <a data-link="youtube" href="https://www.youtube.com/@e-joymarcomarzocca">YOUTUBE</a>
       <a data-link="instagram" href="https://www.instagram.com/marcomarzocca/">INSTAGRAM</a>
+      <a data-link="asmodee" href="https://www.instagram.com/asmodee_it/">INSTAGRAM ASMODEE ITALIA</a>
+      <a data-link="asmodeeSito" href="https://www.asmodee.it/">ASMODEE ITALIA</a>
       <a data-link="discord" href="https://discord.gg/k7FdRwFsga">DISCORD</a>
-      <a href="giochi.html">GIOCHI</a>
+      <a href="giochi.html">E-GIOCHI</a>
       <a href="index.html">ONBOARD LEAGUE</a>
     </div>
     E-JOY è il canale Twitch di Marco Marzocca. Twitch e i giochi citati appartengono ai rispettivi proprietari.
@@ -279,7 +283,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
       var quando = g.data + 'T' + (e.ora || '23:59');
       if (!prossima && e.ora && quando >= adesso) prossima = { g: nome + ' ' + data, e: e, oggi: isOggi };
       h += '<div class="ev"><div><h2>' + (e.ora || fatto ? '<span class="pallino" aria-hidden="true"></span>' : '') + esc(e.titolo.toUpperCase()) + '</h2>' +
-        (e.con ? '<span class="con">' + esc(e.con) + '</span>' : '') + '</div>' +
+        (e.con ? '<span class="con">' + esc(e.con).replace('Asmodee Italia', '<a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>') + '</span>' : '') + '</div>' +
         '<div class="ora">' + (e.ora
           ? '<small>' + (fatto ? '<span class="fatto-et">FATTA</span>' : 'DALLE') + '</small><time datetime="' + quando + '">' + esc(e.ora) + '</time>'
           : '<span class="no">' + (e.tipo === 'pausa' ? 'NIENTE LIVE' : 'IN VIAGGIO') + '</span>') + '</div>';

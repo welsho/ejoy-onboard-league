@@ -1,0 +1,27 @@
+/* E-JOY Awards · immagini dei candidati (artwork ufficiali con fonte). Chiave = nome esatto in dati.js. */
+window.EJOY_AWARDS_IMG = {
+  "007 First Light": {"img":"img/bond.webp","fonte":"© IO Interactive · via Steam","fonteUrl":"https://store.steampowered.com/app/3768760/"},
+  "Patrick Gibson": {"img":"img/bond.webp","fonte":"© IO Interactive · via Steam","fonteUrl":"https://store.steampowered.com/app/3768760/"},
+  "Control Resonant": {"img":"img/dylan.webp","fonte":"© Remedy · via Xbox","fonteUrl":"https://www.xbox.com/en-US/games/store/x/9P092299FSGW"},
+  "Grand Theft Auto VI": {"img":"img/lucia.webp","fonte":"© Rockstar Games · via Rockstar","fonteUrl":"https://www.rockstargames.com/VI/media"},
+  "Phantom Blade Zero": {"img":"img/soul.webp","fonte":"© S-GAME · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/phantom-blade-zero"},
+  "Resident Evil Requiem": {"img":"img/grace.webp","fonte":"© Capcom · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/resident-evil-requiem"},
+  "The Legend of Zelda: Ocarina of Time": {"img":"img/link.webp","fonte":"© Nintendo · via nintendo.com","fonteUrl":"https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Legend-of-Zelda-Ocarina-of-Time-3115664.html"},
+  "Pragmata": {"img":"img/hughdiana.webp","fonte":"© Capcom · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/pragmata"},
+  "Mouse: P.I. For Hire": {"img":"img/jackpepper.webp","fonte":"© Fumi Games · via Xbox","fonteUrl":"https://www.xbox.com/en-US/games/store/x/9P7522HWD0NH"},
+  "The Blood of Dawnwalker": {"img":"img/coen.webp","fonte":"© Rebel Wolves · via Steam","fonteUrl":"https://store.steampowered.com/app/3751260/"},
+  "Mixtape": {"img":"img/stacey.webp","fonte":"© Annapurna · via Annapurna","fonteUrl":"https://annapurnainteractive.com/en/games/mixtape"},
+  "Life is Strange: Reunion": {"img":"img/chloe.webp","fonte":"© Square Enix · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/life-is-strange-reunion"},
+  "Marvel's Wolverine": {"img":"img/logan.webp","fonte":"© Marvel/Sony · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/marvels-wolverine"},
+  "Saros": {"img":"img/arjun.webp","fonte":"© Sony · via PlayStation","fonteUrl":"https://www.playstation.com/en-us/games/saros/"},
+  "Rahul Kohli": {"img":"img/arjun.webp","fonte":"© Sony · via PlayStation","fonteUrl":"https://www.playstation.com/en-us/games/saros/"},
+  "Gears of War: E-Day": {"img":"img/marcusdom.webp","fonte":"© Microsoft · via Steam","fonteUrl":"https://store.steampowered.com/app/3010850/"},
+  "Assassin's Creed Black Flag Resynced": {"img":"img/kenway.webp","fonte":"© Ubisoft · via Steam","fonteUrl":"https://store.steampowered.com/app/3751950/"},
+  "Crimson Desert": {"img":"img/kliff.webp","fonte":"© Pearl Abyss · via Steam","fonteUrl":"https://store.steampowered.com/app/3321460/"},
+  "Mina the Hollower": {"img":"img/mina.webp","fonte":"© Yacht Club Games · via Steam","fonteUrl":"https://store.steampowered.com/app/1875580/"},
+  "Orbitals": {"img":"img/makiomura.webp","fonte":"© Kepler Interactive · via Gematsu","fonteUrl":"https://www.gematsu.com/gallery/orbitals"},
+  "LEGO Batman: Legacy of the Dark Knight": {"img":"img/batmanlego.webp","fonte":"© TT Games / Warner Bros. · via Steam","fonteUrl":"https://store.steampowered.com/app/2215200/"},
+  "Marvel Tōkon: Fighting Souls": {"img":"img/ghostrider.webp","fonte":"© Marvel · via PlayStation","fonteUrl":"https://www.playstation.com/en-us/games/marvel-tokon-fighting-souls/"},
+  "Onimusha: Way of the Sword": {"img":"img/musashi.webp","fonte":"© Capcom · via Steam","fonteUrl":"https://store.steampowered.com/app/2638890/"},
+  "Yoshi and the Mysterious Book": {"img":"img/yoshi.webp","fonte":"© Nintendo · via Mario Wiki","fonteUrl":"https://www.mariowiki.com/Yoshi_and_the_Mysterious_Book"}
+};

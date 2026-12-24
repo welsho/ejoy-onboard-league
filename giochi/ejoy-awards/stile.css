@@ -1,0 +1,129 @@
+/* Scegli tu i tuoi E-JOY Awards: stesso linguaggio della live (griglia blu, quadretti, pixel). */
+@font-face{font-family:"Daydream";src:url("assets/Daydream.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"PressStart";src:url("assets/PressStart2P-Regular.ttf") format("truetype");font-display:swap}
+:root{--corallo:#ff535c;--rosso:#ff0011;--blu:#0064ff;--blu2:#0047d8;--nero:#1d1d1b;--ghiaccio:#b1cace;--notte:#00093a;--ciano:#19c8f0;--bordo:rgba(90,150,255,.75);--carta:rgba(0,10,70,.9);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--notte)}
+body{font-family:"PressStart",monospace;color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;line-height:1.6;-webkit-text-size-adjust:100%}
+#sfondo{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  repeating-linear-gradient(0deg,rgba(60,130,255,.2) 0 2px,transparent 2px 60px),
+  repeating-linear-gradient(90deg,rgba(60,130,255,.2) 0 2px,transparent 2px 60px),
+  radial-gradient(ellipse 75% 70% at 50% 45%,#0a3bd0 0%,#06249a 38%,#020f5c 70%,var(--notte) 100%)}
+#quadri i{position:absolute;display:block;opacity:.2;animation:lampo 6s steps(4) infinite}
+#quadri i.pieno{background:var(--ciano)}
+#quadri i.vuoto{border:3px solid var(--ciano)}
+#quadri i.scuro{background:var(--blu2)}
+@keyframes lampo{50%{opacity:.65}}
+
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:4px solid #ffd84a;outline-offset:5px}
+h2:focus{outline:none}
+
+.testata{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:1140px;margin:0 auto;padding:14px 16px 6px}
+.logo{display:flex;align-items:flex-end;gap:4px;font-family:"Daydream";font-size:26px;line-height:1;white-space:nowrap;text-shadow:3px 3px 0 var(--blu)}
+.logo img{height:1.12em;image-rendering:pixelated}
+main{flex:1;width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
+footer{font-size:8px;line-height:1.8;text-align:center;color:var(--ghiaccio);padding:16px 16px 18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px 8px;border:0;background:var(--carta);text-decoration:none;font-size:11px;line-height:1.3;text-align:center;
+  box-shadow:0 -4px 0 0 var(--bordo),0 4px 0 0 var(--bordo),-4px 0 0 0 var(--bordo),4px 0 0 0 var(--bordo)}
+.btn:hover{background:var(--blu2)}
+.btn:active{transform:translate(2px,2px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.blu{background:var(--blu);--bordo:#fff}
+.btn.grande{min-height:64px;min-width:240px;font-size:20px;background:var(--rosso);--bordo:#fff}
+.btn.grande:hover{background:#d3000e}
+.btn.esci{font-size:10px}
+.etichetta{display:inline-block;background:#d60f1c;font-size:11px;line-height:1;padding:11px 14px 9px}
+
+/* apertura */
+#intro{text-align:center;padding:26px 0 10px}
+#intro .ea-titolo{margin:28px auto 30px}
+.invito{font-size:clamp(12px,2.4vw,17px);line-height:2;max-width:760px;margin:0 auto 36px;text-shadow:2px 2px 0 var(--notte)}
+.nota{font-size:9px;line-height:2;color:var(--ghiaccio);max-width:520px;margin:28px auto 0}
+
+/* categoria */
+#cat{display:flex;flex-direction:column;min-height:100%}
+#cat .capo{text-align:center;padding:6px 0 14px}
+.conta{font-size:10px;color:var(--ciano)}
+.avanzamento{height:10px;background:var(--carta);border:2px solid var(--bordo);margin:8px auto 12px;max-width:520px}
+.avanzamento i{display:block;height:100%;width:0;background:var(--corallo);transition:width .3s steps(8)}
+#nomecat{font-family:"Daydream","PressStart",monospace;font-weight:400;font-size:clamp(22px,4.2vw,40px);line-height:1.25;text-shadow:4px 4px 0 var(--blu);overflow-wrap:break-word}
+#schede{list-style:none;display:flex;flex-direction:column;gap:12px;padding:0 4px}
+.scheda{position:relative;display:flex;background:var(--carta);--c:var(--bordo);box-shadow:0 -4px 0 0 var(--c),0 4px 0 0 var(--c),-4px 0 0 0 var(--c),4px 0 0 0 var(--c)}
+.scelta{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:8px}
+.foto{flex:none;width:104px;height:68px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000a3c}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto.sigla{font-family:"Daydream","PressStart",monospace;font-size:24px;text-shadow:3px 3px 0 var(--nero);background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 2px,transparent 2px 12px),var(--blu2)}
+.testi{flex:1;min-width:0;display:block;padding-bottom:14px}
+.nome{display:block;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.sub{display:block;font-size:8px;line-height:1.5;color:var(--ghiaccio);margin-top:4px}
+.credito{position:absolute;left:124px;right:8px;bottom:2px;font-family:system-ui,sans-serif;font-size:10px;line-height:18px;color:var(--ghiaccio);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tua{position:absolute;right:6px;top:-12px;z-index:2;display:none;font-size:8px;line-height:1;padding:6px 8px 5px;background:#fff;color:var(--nero)}
+.scheda.scelto{--c:#fff;background:var(--blu)}
+.scheda.scelto .tua{display:block}
+.scheda.scelto .sub,.scheda.scelto .credito{color:#fff}
+.scheda:has(.scelta:hover){--c:#fff}
+.comandi{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#cat .comandi{position:sticky;bottom:0;flex-wrap:nowrap;margin:14px -16px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(0,9,58,.94);z-index:5}
+#cat .comandi .btn{flex:1;max-width:220px;font-size:10px;padding-left:6px;padding-right:6px}
+
+/* riepilogo */
+#fine{text-align:center;padding-top:16px}
+#punteggio{font-family:"Daydream","PressStart",monospace;font-weight:400;font-size:clamp(28px,6vw,58px);line-height:1.3;margin-top:18px;text-shadow:5px 5px 0 var(--blu)}
+#punteggio b{font-weight:400;color:var(--corallo)}
+.totali{font-size:11px;color:var(--ciano);margin-top:14px;line-height:1.9}
+.spiega{font-size:8px;line-height:2;color:var(--ghiaccio);max-width:640px;margin:10px auto 22px}
+#voci{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;text-align:left;margin-top:26px;padding:0 4px}
+.voce{min-width:0;background:var(--carta);--c:var(--bordo);box-shadow:0 -4px 0 0 var(--c),0 4px 0 0 var(--c),-4px 0 0 0 var(--c),4px 0 0 0 var(--c)}
+.voce.si{--c:#3dff7a}
+.voce summary{display:flex;gap:10px;align-items:center;padding:12px 10px;cursor:pointer;list-style:none;min-height:44px}
+.voce summary::-webkit-details-marker{display:none}
+.voce .n{flex:none;align-self:flex-start;font-family:"Daydream","PressStart",monospace;font-size:18px;color:var(--ciano);width:30px}
+.voce .cosa{flex:1;min-width:0;display:block;overflow-wrap:anywhere}
+.voce .cosa>*{display:block}
+.voce .cat{font-weight:400;font-size:10px;line-height:1.6;margin-bottom:6px}
+.voce .tu,.voce .live{font-size:8px;line-height:1.7;margin-top:3px}
+.voce .tu{color:#fff}
+.voce .live{color:var(--ciano)}
+.voce .conto{font-size:8px;line-height:1.7;color:var(--ghiaccio)}
+.voce .lato{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:32px}
+.segno{font-family:"Segoe UI Symbol",system-ui,sans-serif;font-size:26px;line-height:1;color:var(--ghiaccio)}
+.voce.si .segno{color:#3dff7a}
+.voce.no .segno{color:var(--corallo)}
+.freccia{font-size:10px;color:var(--ghiaccio)}
+.voce[open] .freccia{transform:rotate(180deg)}
+.classifica{list-style:none;padding:4px 10px 12px;border-top:2px solid var(--bordo)}
+.classifica li{margin-top:12px}
+.riga1{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:9px;line-height:1.6}
+.riga1 .chi{min-width:0;overflow-wrap:anywhere}
+.riga1 .pc{flex:none;font-size:11px}
+.barra{height:10px;background:#000a3c;margin-top:5px}
+.barra i{display:block;height:100%;background:var(--blu)}
+.classifica li.primo .barra i{background:var(--corallo)}
+.riga2{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:7px;line-height:1.7;color:var(--ghiaccio);margin-top:5px}
+.tag{font-size:7px;line-height:1;padding:4px 5px 3px;background:#fff;color:var(--nero)}
+.tag.marco{background:#d60f1c;color:#fff}
+
+/* Natale: la neve posata sui tasti non deve coprire la scritta */
+.natale .btn{padding-top:18px}
+.natale .btn.grande{padding-top:22px}
+@media (min-width:760px){
+  .testata{padding-top:18px}
+  .logo{font-size:34px}
+  footer{font-size:9px}
+  #schede{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}
+  .scheda{flex:0 0 calc((100% - 36px)/3);flex-direction:column}
+  .scelta{flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+  .foto{width:100%;height:clamp(96px,19vh,200px)}
+  .foto.sigla{font-size:44px}
+  .testi{padding-bottom:18px}
+  .nome{font-size:12px}
+  .credito{left:8px;text-align:center}
+  #cat .comandi{margin:20px 0 0;background:transparent;padding:8px 4px}
+  #voci{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

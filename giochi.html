@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giochi · E-JOY · Marco Marzocca su Twitch</title>
-<meta name="description" content="I giochi delle live di E-JOY, il canale Twitch di Marco Marzocca, da rifare quando vuoi: E-JoyFuFu, il torneo uno contro uno dove scegli tu chi vince.">
-<meta property="og:title" content="E-JOY · Giochi">
-<meta property="og:description" content="I giochi delle live di Marco Marzocca, da rifare quando vuoi: qui scegli tu chi vince.">
+<title>E-Giochi · E-JOY · Marco Marzocca su Twitch</title>
+<meta name="description" content="E-Giochi: i giochi delle live di E-JOY, il canale Twitch di Marco Marzocca, da rifare quando vuoi. Scegli tu i tuoi E-JOY Awards ed E-JoyFuFu, il torneo uno contro uno.">
+<meta property="og:title" content="E-JOY · E-Giochi">
+<meta property="og:description" content="E-Giochi: i giochi delle live di Marco Marzocca, da rifare quando vuoi. Qui scegli tu chi vince.">
 <meta property="og:image" content="assets/ejoy.png">
 <meta name="theme-color" content="#071a7a">
 <link rel="icon" href="assets/ejoy-onboard.png">
+<link rel="stylesheet" href="giochi/ejoy-awards/titolo.css">
 <style>
 @font-face { font-family: 'PS2P'; src: url(assets/PressStart2P.ttf) format('truetype'); font-display: swap; }
 :root {
@@ -91,6 +92,14 @@ section { padding: 28px 0; }
 .gioco .piccolo { font-size: 14px; color: var(--dim); }
 .gioco .crediti { font-size: 12px; color: var(--dim); }
 .gioco .crediti a { color: var(--soft); }
+/* scheda E-JOY Awards: il titolo lo disegna giochi/ejoy-awards/titolo.css; qui solo la misura dentro la scheda */
+.gioco .testo { min-width: 0; }
+.gioco .ea-vetrina { position: relative; display: block; align-self: center; margin: 16px; aspect-ratio: 1200 / 630; border: 3px solid #fff; box-shadow: 4px 4px 0 #01041f;
+  background: url(assets/ejoy.png) center / 56% auto no-repeat, radial-gradient(ellipse at 50% 40%, #0b34dc, #061258 75%); }
+.gioco .ea-vetrina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gioco .ea-vetrina:hover { border-color: var(--yellow); }
+.gioco:has(.ea-vetrina) { background: linear-gradient(90deg, #0a6ef2, var(--panel) 30%, var(--bg2) 52%); }
+.gioco .ea-titolo { align-self: stretch; font-size: clamp(30px, 3.2vw, 40px); }
 .vuoto { font-family: var(--pixel); font-size: 12px; line-height: 1.8; background: var(--bg2); padding: 20px; border: 3px dashed var(--line); }
 
 /* collegamento alla League */
@@ -99,8 +108,10 @@ section { padding: 28px 0; }
 .lega h2 { font-family: var(--pixel); font-weight: 400; font-size: 15px; line-height: 1.6; margin: 0 0 10px; }
 .lega p { margin: 0 0 16px; color: var(--soft); }
 
+a.asm { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.asm:hover { color: var(--yellow); }
 footer { padding: 36px 0 48px; color: var(--dim); font-size: 13px; }
-footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; font-family: var(--pixel); font-size: 10px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; font-family: var(--pixel); font-size: 10px; }
 footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
 
 @media (max-width: 760px) {
@@ -108,6 +119,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero .faccia { display: none; }
   .gioco { grid-template-columns: 1fr; }
+  .gioco:has(.ea-vetrina) { background: var(--bg2); }
   .lega { grid-template-columns: 1fr; }
   .lega img { width: 170px; }
 }
@@ -124,10 +136,10 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
 
 <header class="top">
   <div class="wrap">
-    <a href="#top" aria-label="E-JOY, giochi, inizio pagina"><img src="assets/ejoy.png" alt="E-JOY"></a>
+    <a href="#top" aria-label="E-JOY, E-Giochi, inizio pagina"><img src="assets/ejoy.png" alt="E-JOY"></a>
     <nav class="nav" aria-label="Sito">
       <a href="programma.html">PROGRAMMA</a>
-      <a href="giochi.html" aria-current="page">GIOCHI</a>
+      <a href="giochi.html" aria-current="page">E-GIOCHI</a>
       <a href="index.html">LEAGUE</a>
       <a href="index.html#classifica">CLASSIFICA</a>
       <a data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">TWITCH</a>
@@ -141,7 +153,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
     <div class="wrap">
       <div>
         <img class="logo" src="assets/ejoy.png" alt="E-JOY · Marco Marzocca">
-        <h1><small>LA SALA</small>GIOCHI</h1>
+        <h1><small>LA SALA</small>E-GIOCHI</h1>
         <p class="lead">I giochi delle live di Marco Marzocca, da rifare quando vuoi. In live decide il condominio: qui decidi tu.</p>
         <div class="btns">
           <a class="btn red" data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">GUARDA SU TWITCH</a>
@@ -154,8 +166,18 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
 
   <section aria-labelledby="t-giochi">
     <div class="wrap">
-      <h2 id="t-giochi" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">I giochi</h2>
+      <h2 id="t-giochi" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">E-Giochi</h2>
       <div class="giochi" id="giochi">
+        <article class="gioco">
+          <a class="vetrina ea-vetrina" href="giochi/ejoy-awards/" aria-label="Gioca a Scegli tu i tuoi E-JOY Awards"><img src="giochi/ejoy-awards/assets/copertina.webp" alt="" width="1200" height="630" onerror="this.remove()"></a>
+          <div class="testo">
+            <span class="et">NOVITÀ</span>
+            <h3 class="ea-titolo" aria-label="Scegli tu i tuoi E-JOY Awards"><span class="ea-scegli">SCEGLI TU I TUOI</span> <span class="ea-tga">TGA</span> <span class="ea-marchio"><span class="ea-ejoy">E-JOY</span> <span class="ea-awards">AWARDS</span></span></h3>
+            <p>Le 30 categorie dei The Game Awards 2026: scegli i tuoi vincitori e alla fine confrontali con il voto del condominio nella live di Marco. In classifica contano tutti i voti, uno a testa, compresi quelli di Marco.</p>
+            <a class="btn red" href="giochi/ejoy-awards/">GIOCA ▶</a>
+            <p class="piccolo">Gioco della community E-JOY, non affiliato a The Game Awards.</p>
+          </div>
+        </article>
         <noscript><p class="vuoto">E-JOYFUFU: <a href="giochi/ejoyfufu/">GIOCA ▶</a></p></noscript>
       </div>
     </div>
@@ -167,7 +189,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
         <img src="assets/ejoy-onboard.png" alt="E-JOY On Board">
         <div>
           <h2>E-JOY ONBOARD LEAGUE</h2>
-          <p>In live si gioca a Board Game Arena contro Marco, con Asmodee Italia. È gratis: iscriviti e scala la classifica.</p>
+          <p>In live si gioca a Board Game Arena contro Marco, con <a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>. È gratis: iscriviti e scala la classifica.</p>
           <div class="btns">
             <a class="btn red" href="index.html#gioca">COME SI GIOCA</a>
             <a class="btn ghost" href="index.html#classifica">CLASSIFICA</a>
@@ -184,6 +206,8 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
       <a data-link="twitch" href="https://www.twitch.tv/marcomarzoccatwitch">TWITCH</a>
       <a data-link="youtube" href="https://www.youtube.com/@e-joymarcomarzocca">YOUTUBE</a>
       <a data-link="instagram" href="https://www.instagram.com/marcomarzocca/">INSTAGRAM</a>
+      <a data-link="asmodee" href="https://www.instagram.com/asmodee_it/">INSTAGRAM ASMODEE ITALIA</a>
+      <a data-link="asmodeeSito" href="https://www.asmodee.it/">ASMODEE ITALIA</a>
       <a data-link="discord" href="https://discord.gg/k7FdRwFsga">DISCORD</a>
       <a href="programma.html">PROGRAMMA</a>
       <a href="index.html">ONBOARD LEAGUE</a>
@@ -207,8 +231,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
 
   // i tornei di E-JoyFuFu: l'elenco (giochi/ejoyfufu/elenco.js) si aggiorna da solo quando si pubblica un torneo nuovo
   var box = document.getElementById('giochi'), T = window.EJOYFUFU_PUBBLICI || [];
-  if (!T.length) { box.innerHTML = '<p class="vuoto">I GIOCHI ARRIVANO PRESTO.</p>'; return; }
-  box.innerHTML = T.map(function (t) {
+  box.insertAdjacentHTML('beforeend', T.map(function (t) {
     var dove = CART + '?t=' + encodeURIComponent(t.id), cop = t.copertina || [];
     var foto = cop.map(function (c) {
       return '<figure><img src="' + esc(CART + c.img) + '" alt="' + esc(c.nome) + '" loading="lazy"' + (c.fuoco ? ' style="object-position:' + esc(c.fuoco) + '"' : '') + '><figcaption>' + esc(c.nome) + '</figcaption></figure>';
@@ -225,7 +248,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
       '<p class="piccolo">Pochi minuti, niente iscrizione. Da computer, tablet o telefono in orizzontale.</p>' +
       (crediti ? '<p class="crediti">Immagini: ' + crediti + '</p>' : '') +
       '</div></article>';
-  }).join('');
+  }).join(''));
 })();
 </script>
 <script src="natale/natale.js" defer></script>

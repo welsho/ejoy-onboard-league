@@ -48,6 +48,7 @@ window.LEAGUE = {
     instagram: 'https://www.instagram.com/marcomarzocca/',
     tiktok: 'https://www.tiktok.com/@marcomarzoccaofficial',
     facebook: 'https://www.facebook.com/marcomarzocca/',
-    asmodee: 'https://www.instagram.com/asmodee_it/'
+    asmodee: 'https://www.instagram.com/asmodee_it/',
+    asmodeeSito: 'https://www.asmodee.it/'
   }
 };

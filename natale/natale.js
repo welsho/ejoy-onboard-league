@@ -27,6 +27,7 @@
 
   var base = script.src.replace(/[^\/]*(\?.*)?$/, '');
   var gioco = script.getAttribute('data-pagina') === 'gioco';
+  var awards = script.getAttribute('data-pagina') === 'awards';
   var fermo = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function avvia() {
@@ -98,13 +99,18 @@
 
   /* ---------- neve posata sul bordo alto di tasti e riquadri ---------- */
   var SU = '.btn, .join, .steps li, .rule, summary, .round, .social a, .prossima, .giorno, .tolink, .ospite, .gioco, .lega';
+
+  // E-JOY Awards (giochi/ejoy-awards/): solo pulsanti principali e riquadri grandi, mai le schede dei candidati.
+  // La pagina può segnare altri elementi con l'attributo data-neve, o escluderne con data-neve="no".
+  var SU_AWARDS = '.btn, button.grande, .grande[href], .riquadro, .ea-btn, .ea-riquadro, .ea-scheda, [data-neve]';
   var U = 3; // lato del pixel della neve
 
   function posata() {
-    var els = [].slice.call(document.querySelectorAll(SU));
     var seme = 7;
     var ro = window.ResizeObserver ? new ResizeObserver(function (voci) { voci.forEach(function (v) { copri(v.target); }); }) : null;
-    els.forEach(function (el) {
+    function metti(el) {
+      if (el.nvCap) { if (el.nvCap.parentNode !== el) { el.appendChild(el.nvCap); copri(el); } return; } // ridisegnato dalla pagina
+      if (el.getAttribute('data-neve') === 'no') return;
       var cs = getComputedStyle(el);
       if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') return; // si taglierebbe: meglio niente
       if (cs.position === 'static') el.style.position = 'relative';
@@ -113,7 +119,16 @@
       el.appendChild(c);
       el.nvCap = c; el.nvSeme = seme += 977;
       if (ro) ro.observe(el, { box: 'border-box' }); else copri(el);
-    });
+    }
+    function tutti() { [].forEach.call(document.querySelectorAll(awards ? SU_AWARDS : SU), metti); }
+    tutti();
+    // negli Awards le schermate le crea il gioco: si ripassa quando cambia il contenuto
+    if (awards && window.MutationObserver) {
+      var attesa = 0;
+      new MutationObserver(function () {
+        if (!attesa) attesa = requestAnimationFrame(function () { attesa = 0; tutti(); });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
   }
   function copri(el) {
     var c = el.nvCap, w = el.offsetWidth;
