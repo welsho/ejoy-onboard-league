@@ -32,7 +32,7 @@ window.PROGRAMMA = {
       { tipo: 'pausa', titolo: 'Buon Natale', con: 'Pausa: niente live' }
     ] },
     { data: '2026-12-26', eventi: [
-      { ora: '18:00', titolo: 'Giorno Dopo Dopo', con: 'Giochiamo insieme' }
+      { ora: '17:00', titolo: 'Giorno Dopo Dopo', con: 'Giochiamo insieme' }
     ] },
     { data: '2026-12-27', eventi: [
       { ora: '18:00', titolo: 'E-JOY onBoard League · Round 1', con: 'in collab con Asmodee Italia #ADV', league: true }

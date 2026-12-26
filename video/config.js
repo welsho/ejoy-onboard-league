@@ -8,6 +8,6 @@ window.EJOY_YT = {
   pagine: {
     league: { playlist: 'PLXW8UtzDZdE-N-kLT7NegTYgpaibBpvFQ' },
     awards: { video: 'SNUTIdt5vqA' },
-    personaggi: { video: '' }
+    personaggi: { video: 'yEg-JN7NiAI' }
   }
 };
