@@ -8,6 +8,8 @@
 /* cappello di Babbo Natale su Marco (misure in % della foto) */
 .hero .photo.nv-marco { position: relative; }
 .hero .photo .nv-cappello { position: absolute; left: 18%; top: -25.5%; width: 54%; height: auto; pointer-events: none; image-rendering: pixelated; filter: drop-shadow(3px 4px 0 rgba(1, 4, 40, .35)); }
+/* dal 30 dicembre: cappello da festa a cono, inclinato come la testa */
+.hero .photo .nv-cappello.nv-festa { left: 29%; top: -30%; width: 31%; transform: rotate(-9deg); transform-origin: 50% 100%; }
 
 /* lucine sotto la testata della home (programma e giochi le hanno già) */
 .nv-lucine { height: 12px; background:

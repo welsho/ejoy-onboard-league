@@ -116,6 +116,14 @@ section { padding: 28px 0; }
 .giorno.pausa::before, .giorno.pausa::after { border-color: #fff; }
 .giorno.viaggio { background: linear-gradient(#030b55, #06208f 70%, #0a3fc8); }
 .ev .ora .no { font-size: 11px; color: var(--soft); }
+/* Capodanno: 31 notte e oro, 1 gennaio in oro */
+.giorno.fine { background: linear-gradient(90deg, #ffb21f, #020a45 30%, #1b2a8f 70%, #ffb21f); }
+.giorno.fine::before, .giorno.fine::after { border-color: var(--yellow); }
+.giorno.festa { background: linear-gradient(90deg, #fff3b0, #ffb21f 45%, #d26f00); }
+.giorno.festa::before, .giorno.festa::after { border-color: var(--blue); }
+.giorno.festa h2, .giorno.festa .ora { text-shadow: 3px 3px 0 #8a4b00; }
+.giorno.festa .chip { background: #8a4b00; }
+.giorno.festa .ora .no { color: #fff; font-size: 14px; }
 
 /* oggi */
 .giorno.oggi { outline: 4px solid var(--yellow); outline-offset: 10px; }
@@ -272,7 +280,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
   var lista = document.getElementById('giorni'), prossima = null;
   P.giorni.forEach(function (g) {
     var d = new Date(g.data + 'T12:00:00Z'), fatto = g.data < oggi, isOggi = g.data === oggi;
-    var tipo = g.eventi.some(function (e) { return e.league; }) ? 'league' : (g.eventi[0].tipo || '');
+    var tipo = (g.eventi.some(function (e) { return e.league; }) ? 'league' : (g.eventi[0].tipo || '')) + (g.eventi[0].stile ? ' ' + g.eventi[0].stile : '');
     var li = document.createElement('li');
     li.className = 'giorno ' + tipo + (fatto ? ' fatto' : '') + (isOggi ? ' oggi' : '');
     if (isOggi) li.setAttribute('aria-current', 'date');
@@ -286,7 +294,7 @@ footer .links a { min-height: 44px; display: inline-flex; align-items: center; }
         (e.con ? '<span class="con">' + esc(e.con).replace('Asmodee Italia', '<a class="asm" href="https://www.asmodee.it/" target="_blank" rel="noopener">Asmodee Italia</a>') + '</span>' : '') + '</div>' +
         '<div class="ora">' + (e.ora
           ? '<small>' + (fatto ? '<span class="fatto-et">FATTA</span>' : 'DALLE') + '</small><time datetime="' + quando + '">' + esc(e.ora) + '</time>'
-          : '<span class="no">' + (e.tipo === 'pausa' ? 'NIENTE LIVE' : 'IN VIAGGIO') + '</span>') + '</div>';
+          : '<span class="no">' + esc(e.nota || (e.tipo === 'pausa' ? 'NIENTE LIVE' : 'IN VIAGGIO')) + '</span>') + '</div>';
       var extra = '';
       if (e.ospite) extra += '<a class="ospite" href="' + esc(e.ospite.link) + '" target="_blank" rel="noopener"><img src="' + esc(e.ospite.foto) + '" alt="" width="56" height="56"><span>OSPITE<br>' + esc(e.ospite.nome.toUpperCase()) + '</span></a>';
       if (e.league) extra += '<a class="tolink" href="index.html#gioca">COME PARTECIPARE ▶</a><a class="tolink" href="index.html#classifica">CLASSIFICA ▶</a>';

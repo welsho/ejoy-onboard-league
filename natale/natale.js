@@ -1,10 +1,11 @@
 /* E-JOY · versione di Natale.
    Si accende da sola fino al 6 gennaio 2027 compreso (ora di Roma), poi non fa più nulla.
-   Prove: ?natale=1 forza acceso, ?natale=0 spento, ?natale_oggi=AAAA-MM-GG finge la data.
+   Dal 30 dicembre il cappello di Marco diventa quello da festa e partono i fuochi d'artificio (fuochi.js).
+   Prove: ?natale=1 forza acceso, ?natale=0 spento, ?natale_oggi=AAAA-MM-GG finge la data, ?capodanno=1 forza la festa.
    Per toglierla del tutto: cancellare la cartella natale/ e le righe <script src="natale/natale.js"> nelle pagine. */
 (function () {
   'use strict';
-  var FINE = '2027-01-06';
+  var FINE = '2027-01-06', CAPODANNO = '2026-12-30';
   var script = document.currentScript;
   if (!script || window.EjoyNatale) return;
   var q = new URLSearchParams(location.search);
@@ -15,12 +16,13 @@
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
     return p.year + '-' + p.month + '-' + p.day;
   }
+  var prova = q.get('natale_oggi');
+  var oggi = /^\d{4}-\d{2}-\d{2}$/.test(prova || '') ? prova : oggiARoma();
   var forza = q.get('natale');
   if (forza === '0') return;
-  if (forza !== '1') {
-    var prova = q.get('natale_oggi');
-    if ((/^\d{4}-\d{2}-\d{2}$/.test(prova || '') ? prova : oggiARoma()) > FINE) return;
-  }
+  if (forza !== '1' && oggi > FINE) return;
+  // dal 30 dicembre: cappello da festa e fuochi; neve, lucine e slitta restano fino al 6
+  var FESTA = q.get('capodanno') === '1' || oggi >= CAPODANNO;
   window.EjoyNatale = true;
   // le pagine che hanno già neve e lucine nel loro CSS le mostrano solo con questa classe
   document.documentElement.classList.add('natale');
@@ -39,6 +41,7 @@
     if (stage || !document.querySelector('.neve')) neve(fondo, stage);
     if (!stage) { lucine(); cappello(); posata(); }
     babbo(stage, fondo);
+    if (FESTA) fuochi(stage, fondo);
   }
 
   /* ---------- neve che cade, dietro ai contenuti ---------- */
@@ -180,6 +183,7 @@
   function cappello() {
     var img = document.querySelector('.hero .photo img[src$="marco.png"]');
     if (!img) return;
+    if (FESTA) return cappelloFesta(img);
     var W = 80, H = 56, c = document.createElement('canvas'), x = c.getContext('2d');
     c.width = W; c.height = H; c.className = 'nv-cappello';
     c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Cappello di Babbo Natale');
@@ -225,6 +229,23 @@
     img.parentNode.appendChild(c);
   }
 
+  /* ---------- dal 30 dicembre: cappello da festa a cono, a pixel (come nel programma di Capodanno) ---------- */
+  function cappelloFesta(img) {
+    var M = ['.....WWW.....', '....WWWWW....', '.....WWW.....', '......C......', '.....CCD.....', '.....YYY.....', '....CCCDD....', '....CCCDD....',
+      '...YYYYYYY...', '...CCCCCDD...', '..CCCCCCDDD..', '..YYYYYYYYY..', '.CCCCCCCDDDD.', '.CCCCCCCDDDD.', 'IIIIIIIIIIIII'];
+    var PAL = { C: '#0064ff', D: '#0047d8', Y: '#ffd84a', W: '#fff', I: '#ff535c' };
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = M[0].length + 2; c.height = M.length + 2; c.className = 'nv-cappello nv-festa';
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Cappello da festa');
+    function pieno(i, j) { return !!(M[j] && M[j][i] && M[j][i] !== '.'); }
+    for (var j = -1; j <= M.length; j++) for (var i = -1; i <= M[0].length; i++) {
+      var k = pieno(i, j) ? PAL[M[j][i]] : (pieno(i - 1, j) || pieno(i + 1, j) || pieno(i, j - 1) || pieno(i, j + 1)) ? '#1d1d1b' : null;
+      if (k) { x.fillStyle = k; x.fillRect(i + 1, j + 1, 1, 1); }
+    }
+    img.parentNode.classList.add('nv-marco');
+    img.parentNode.appendChild(c);
+  }
+
   /* ---------- lucine sotto la testata, dove non ci sono già ---------- */
   function lucine() {
     var top = document.querySelector('header.top');
@@ -244,6 +265,20 @@
           dietroIn: fondo, dietroZ: stage ? 1 : -1,
           davantiIn: stage || document.body, davantiZ: stage ? 80 : 60 });
       } catch (e) { /* senza Babbo il sito funziona lo stesso */ }
+    };
+    s.onerror = function () { s.remove(); };
+    document.body.appendChild(s);
+  }
+
+  /* ---------- dal 30 dicembre: fuochi d'artificio a raffiche (fuochi.js), davanti e dietro come la slitta ---------- */
+  function fuochi(stage, fondo) {
+    var s = document.createElement('script');
+    s.src = base + 'fuochi.js';
+    s.onload = function () {
+      try {
+        window.EjoyFuochi.avvia({ primo: 6000, dietroIn: fondo, dietroZ: stage ? 1 : -1,
+          davantiIn: stage || document.body, davantiZ: stage ? 80 : 60 });
+      } catch (e) { /* senza fuochi il sito funziona lo stesso */ }
     };
     s.onerror = function () { s.remove(); };
     document.body.appendChild(s);
