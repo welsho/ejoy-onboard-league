@@ -31,7 +31,8 @@ window.LEAGUE = {
     { live: 1, gioco: 'FANTASY TILES', ordine: ['Welshirvine', 'carmencaterina', 'MARCO', 'ZannaBianca900'] },
     { live: 2, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900'] },
     { live: 3, gioco: 'FANTASY TILES', ordine: ['ZannaBianca900', 'MARCO', 'Welshirvine', 'Lu-lucifer'] },
-    { live: 3, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900', 'Lu-lucifer'] }
+    { live: 3, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900', 'Lu-lucifer'] },
+    { live: 3, gioco: 'FLIP 7: WITH A VENGEANCE', ordine: ['Lu-lucifer', 'ZannaBianca900', 'Welshirvine', 'vioda93', 'powergirl_sushi', 'MARCO'] }
   ],
 
   leghe: [
