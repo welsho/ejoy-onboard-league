@@ -19,7 +19,8 @@ window.LEAGUE = {
   live: [
     { data: '13/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/videos/2957778550', yt: 'https://youtu.be/M0WG2tm3o6w' },
     { data: '19/12/2026', giorno: 'Sabato', vod: 'https://www.twitch.tv/marcomarzoccatwitch/schedule?vodID=2962896206' },
-    { data: '20/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/marcomarzoccatwitch/schedule?vodID=2963851600' }
+    { data: '20/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/marcomarzoccatwitch/schedule?vodID=2963851600' },
+    { data: '27/12/2026', giorno: 'Domenica', vod: 'https://www.twitch.tv/videos/2970367319' }
   ],
 
   round: [
@@ -28,7 +29,8 @@ window.LEAGUE = {
     { live: 1, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'carmencaterina'] },
     { live: 1, gioco: 'FANTASY TILES', ordine: ['MARCO', 'carmencaterina', 'Welshirvine', 'pertino'] },
     { live: 1, gioco: 'FANTASY TILES', ordine: ['Welshirvine', 'carmencaterina', 'MARCO', 'ZannaBianca900'] },
-    { live: 2, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900'] }
+    { live: 2, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900'] },
+    { live: 3, gioco: 'FANTASY TILES', ordine: ['ZannaBianca900', 'MARCO', 'Welshirvine', 'Lu-lucifer'] }
   ],
 
   leghe: [
