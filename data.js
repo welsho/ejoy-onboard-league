@@ -30,7 +30,8 @@ window.LEAGUE = {
     { live: 1, gioco: 'FANTASY TILES', ordine: ['MARCO', 'carmencaterina', 'Welshirvine', 'pertino'] },
     { live: 1, gioco: 'FANTASY TILES', ordine: ['Welshirvine', 'carmencaterina', 'MARCO', 'ZannaBianca900'] },
     { live: 2, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900'] },
-    { live: 3, gioco: 'FANTASY TILES', ordine: ['ZannaBianca900', 'MARCO', 'Welshirvine', 'Lu-lucifer'] }
+    { live: 3, gioco: 'FANTASY TILES', ordine: ['ZannaBianca900', 'MARCO', 'Welshirvine', 'Lu-lucifer'] },
+    { live: 3, gioco: 'FANTASY TILES', ordine: ['MARCO', 'Welshirvine', 'ZannaBianca900', 'Lu-lucifer'] }
   ],
 
   leghe: [
