@@ -20,7 +20,7 @@ window.PROGRAMMA = {
       { ora: '20:00', titolo: 'E-JOY Talk', con: 'con AlexPTech e LuLucifer' }
     ] },
     { data: '2026-12-29', eventi: [
-      { ora: '18:00', titolo: 'Giorno Prima Prima' }
+      { ora: '18:00', titolo: 'Giorno Prima Prima', con: 'It Takes Two con GamerSenzaMani' }
     ] },
     { data: '2026-12-30', eventi: [
       { ora: '18:00', titolo: '????' }
