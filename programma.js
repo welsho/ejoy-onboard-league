@@ -29,7 +29,7 @@ window.PROGRAMMA = {
       { tipo: 'pausa', stile: 'fine', titolo: 'Buona Fine', con: 'Pausa: niente live' }
     ] },
     { data: '2027-01-01', eventi: [
-      { stile: 'festa', titolo: 'Buon Anno! Iniziamo insieme?', nota: 'AUGURI!' }
+      { stile: 'festa', titolo: 'Auguri! Buon 2027', nota: 'AUGURI!' }
     ] },
     { data: '2027-01-02', eventi: [
       { ora: '12:00', titolo: 'I Giochi della Nicchia', con: 'con Fidech' }
